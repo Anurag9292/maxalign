@@ -53,6 +53,8 @@ import blog
 
 def page(path, title, desc, body, schema=(), active=None, ogtype="website"):
     url = SITE + ("/"+path if path else "/")
+    if len(title)>62 and title.endswith(" | MaxAlign Dental"):
+        title=title[:-7] if len(title)-7<=62 else title[:-18]
     subm=''.join(f'<a href="{rel(path,t["slug"])}">{E(t["short"])}</a>' for t in T if t["group"]=="gen")+f'<a class="all" href="{rel(path,"services")}">All treatments</a>'
     def navitem(n,p):
         a=f'<a href="{rel(path,p)}"{" aria-current=page" if active==p else ""}>{n}</a>'
@@ -167,7 +169,7 @@ def carousel(path):
     HUES=[188,205,168,222,92,150,18,35]
     for n,t in enumerate(T[:8]):
         k="Orthodontics" if t["group"]=="ortho" else "General dentistry"
-        slides+=f'''<article class="slide"><div class="stage" style="--h:{HUES[n]}">{scenes.S[scenes.BY_SLUG[t["slug"]]]}{REPLAY}</div><div class="txt"><p class="kicker">{k}</p><h3>{E(t["short"])}</h3><p>{E(t["lead"].split(". ")[0])}.</p><ul>{''.join(f"<li>{E(x)}</li>" for x in t["suits"][:3])}</ul><div class="ctas"><a class="btn" href="{rel(path,t["slug"])}#book">Book appointment</a><a class="btn ghost" href="{rel(path,t["slug"])}">Learn more</a></div></div></article>'''
+        slides+=f'''<article class="slide"><div class="stage" style="--h:{HUES[n]}">{scenes.S[scenes.BY_SLUG[t["slug"]]]}{REPLAY}</div><div class="txt"><p class="kicker">{k}</p><h3>{E(t["short"])}</h3><p>{E(t["lead"].split(". ")[0])}.</p><ul>{''.join(f"<li>{E(x)}</li>" for x in t["suits"][:3])}</ul><div class="ctas"><a class="btn" href="{rel(path,t["slug"])}#book">Book appointment</a><a class="btn ghost" href="{rel(path,t["slug"])}">About {E(t["short"]).lower()}</a></div></div></article>'''
     arrow=lambda d:f'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     return f'''<section class="band carousel" style="padding-bottom:clamp(32px,5vw,72px)"><div class="wrap"><div class="car-head"><div><h2>What we do</h2><p class="lead" style="margin:0">Eight treatments, each shown the way it works. Swipe through.</p></div>
 <div class="car-nav"><button type="button" class="prev" aria-label="Previous treatment">{arrow("M12 4l-6 6 6 6")}</button><span class="count" aria-live="polite">1 / {len(T)}</span><button type="button" class="next" aria-label="Next treatment">{arrow("M8 4l6 6-6 6")}</button></div></div></div>
@@ -222,6 +224,7 @@ def moments(path):
 
 import re
 IMPORT_META=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'imported','_meta.json')))
+from meta_desc import META_DESC
 ALLPOSTS=[dict(slug=s,title=t,desc=d,date=dt,cat=c,old=True) for s,t,d,dt,c in blog.OLD]+[dict(p,old=False) for p in blog.NEW]
 MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"]
 def nice_date(d):
@@ -280,7 +283,7 @@ body=f'''<section class="hero" style="padding-top:clamp(20px,4vw,56px)"><div cla
 {home_guides}
 <section><div class="wrap split" style="align-items:start"><div><h2>Common questions</h2><p class="lead">Still unsure? <a href="https://wa.me/{WA}" data-where="faq">Ask us on WhatsApp</a>.</p></div>{faq_html(home_faq)}</div></section>
 {visit(p)}'''
-write(p, page(p,"Dental Clinic in Marathahalli, Bengaluru | Dentist & Orthodontist | MaxAlign Dental",
+write(p, page(p,"Dentist & Dental Clinic in Marathahalli, Bengaluru | MaxAlign",
  "MaxAlign Dental Clinic in Marathahalli: Invisalign, braces, root canals, implants and family dental care, led by MDS orthodontist Dr. Ayushi Verma. Open 7 days. Book on WhatsApp.",
  body, [ORG, faq_ld(home_faq), {"@context":"https://schema.org","@type":"WebSite","name":"MaxAlign Dental","url":SITE+"/"}]))
 
@@ -433,13 +436,17 @@ for q in ALLPOSTS:
 <section class="band"><div class="wrap"><h2>More on {E(cn.lower())}</h2><div class="cards" style="margin-top:24px">{"".join(post_card(p,x) for x in more)}</div></div></section>
 <section class="band2"><div class="wrap" style="max-width:760px">{booking(p, reason=BOOKR[q["cat"]], heading="Book a visit")}</div></section>
 {visit(p)}'''
-    bp={"@context":"https://schema.org","@type":"BlogPosting","headline":q["title"],"description":q["desc"],"url":SITE+"/"+p,"mainEntityOfPage":SITE+"/"+p,"author":{"@type":"Organization","name":"MaxAlign Dental Clinic","url":SITE+"/"},"publisher":{"@id":SITE+"/#clinic"},"image":SITE+"/assets/img/og.jpg"}
+    md=META_DESC.get(q["slug"],q["desc"])
+    bp={"@context":"https://schema.org","@type":"BlogPosting","headline":q["title"],"description":md,"url":SITE+"/"+p,"mainEntityOfPage":SITE+"/"+p,"author":{"@type":"Organization","name":"MaxAlign Dental Clinic","url":SITE+"/"},"publisher":{"@id":SITE+"/#clinic"},"image":SITE+"/assets/img/og.jpg"}
     if q["date"]: bp["datePublished"]=q["date"]; bp["dateModified"]=q["date"]
-    write(p,page(p,q["title"]+" | MaxAlign Dental",q["desc"],body,[ORG,bp,crumbs_ld(items)]+sch,active='blogs',ogtype="article"))
+    write(p,page(p,q["title"]+" | MaxAlign Dental",md,body,[ORG,bp,crumbs_ld(items)]+sch,active='blogs',ogtype="article"))
 
 # ---------- sitemap & robots
 urls=['','orthodontics','services']+[t["slug"] for t in T]+['drprofile','appointment','contact','blogs']+['blogs/'+q['slug'] for q in ALLPOSTS]
-sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{u}</loc></url>\n' if u else f'  <url><loc>{SITE}/</loc></url>\n' for u in urls)+'</urlset>\n'
+import datetime
+_today=datetime.date.today().isoformat()
+_pd={"blogs/"+q["slug"]:q.get("date") for q in ALLPOSTS}
+sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{_pd.get(u) or _today}</lastmod></url>\n' if u else f'  <url><loc>{SITE}/</loc><lastmod>{_today}</lastmod></url>\n' for u in urls)+'</urlset>\n'
 open(os.path.join(OUT,'sitemap.xml'),'w').write(sm)
 open(os.path.join(OUT,'robots.txt'),'w').write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 print("pages:",len(urls))
