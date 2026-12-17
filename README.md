@@ -10,7 +10,7 @@ Static site for maxaligndental.com (MaxAlign Dental Clinic, Marathahalli, Bengal
 ## Deploy on Vercel
 
 1. Import this repository as a new Vercel project.
-2. Framework preset: Other. Root directory: the repository root. Leave build and install commands empty.
+2. Framework preset: Other. Root directory: the repository root. Leave build and install commands empty. Node.js version: 22.x (18.x is discontinued on Vercel and fails the build).
 3. Add the domains `maxaligndental.com` and `www.maxaligndental.com` to the project.
 
 ## Change content and rebuild
