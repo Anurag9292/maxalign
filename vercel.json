@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/services/orthodontics", "destination": "/orthodontics", "permanent": true },
+    { "source": "/about", "destination": "/drprofile", "permanent": true },
+    { "source": "/gallery", "destination": "/", "permanent": true },
+    { "source": "/best-dental-clinic-marathahalli", "destination": "/blogs/importance-of-dental-checkups", "permanent": true },
+    { "source": "/top-dental-problems", "destination": "/blogs/common-dental-problems-bangalore", "permanent": true },
+    { "source": "/affordable-dental-care", "destination": "/services", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }] }
+  ]
+}
