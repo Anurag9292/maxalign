@@ -109,6 +109,7 @@ def page(path, title, desc, body, schema=(), active=None, ogtype="website"):
 <script src="{asset(path,'ScrollTrigger.min.js')}" defer></script>
 <script src="{asset(path,'SplitText.min.js')}" defer></script>
 <script src="{asset(path,'site.js')}" defer></script>
+<script src="{asset(path,'track.js')}" defer></script>
 <script src="{asset(path,'anim.js')}" defer></script>
 </body>
 </html>'''
