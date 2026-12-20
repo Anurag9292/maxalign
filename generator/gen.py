@@ -102,7 +102,7 @@ def page(path, title, desc, body, schema=(), active=None, ogtype="website"):
 <div><h3>Clinic</h3><ul><li><a href="{rel(path,'drprofile')}">Dr. Ayushi Verma</a></li><li><a href="{rel(path,'appointment')}">Book an appointment</a></li><li><a href="{rel(path,'contact')}">Visit and contact</a></li><li><a href="{rel(path,'blogs')}">Blog and guides</a></li></ul></div>
 </div>
 <p class="fguides"><b>Popular guides</b> {guides}</p>
-<p class="legal">© MaxAlign Dental Clinic, Marathahalli, Bengaluru. Information on this site is general; your dentist will advise what suits you.</p>
+<p class="legal">© MaxAlign Dental Clinic, Marathahalli, Bengaluru. Information on this site is general; your dentist will advise what suits you. <a href="{rel(path,'privacy')}">Privacy</a></p>
 </div></footer>
 <nav class="dock" aria-label="Quick actions"><a class="btn ghost" href="tel:{PHONE_TEL}" data-where="dock">Call</a><a class="btn wa" href="https://wa.me/{WA}" data-where="dock">WhatsApp</a><a class="btn" href="{rel(path,'appointment')}">Book</a></nav>
 <script src="{asset(path,'gsap.min.js')}" defer></script>
@@ -385,6 +385,18 @@ body=f'''<section class="hero"><div class="wrap">
 {tour(p)}
 {visit(p)}'''
 write(p,page(p,"Book a Dental Appointment in Marathahalli | MaxAlign Dental","Book a dentist or orthodontist appointment at MaxAlign Dental, Marathahalli in three taps. Choose a treatment and time and confirm on WhatsApp. Open 7 days.",body,[ORG,crumbs_ld(items)]))
+
+# ---------- PRIVACY
+p='privacy'; items=[("Home",""),("Privacy",p)]
+body=f'''<section class="hero" style="padding-bottom:0"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div>{crumbs_html(p,items)}
+<h1>Privacy</h1><p class="lead">How MaxAlign Dental Clinic handles information on this website.</p></div></div></section>
+<section><div class="wrap" style="max-width:760px">
+<h2>Booking requests</h2><p>When you use the booking form, your treatment choice, preferred time, name and mobile number are put into a WhatsApp message on your own phone. Nothing is sent until you press send in WhatsApp, and this website does not store them.</p>
+<h2>How we improve the website</h2><p>We partner with Microsoft Clarity and Microsoft Advertising to capture how you use and interact with our website through behavioural metrics, heatmaps and session replay, to improve the site and our services. Website usage data is captured using first and third-party cookies and other tracking technologies to determine the popularity of pages and online activity. This information is also used for site optimisation and fraud and security purposes. The booking form is hidden from these recordings. For more about how Microsoft collects and uses your data, see the <a href="https://www.microsoft.com/privacy/privacystatement">Microsoft Privacy Statement</a>.</p>
+<h2>Google Ads</h2><p>If you reach us from a Google ad, Google adds a click reference to the address so we can tell which ads bring visitors. See <a href="https://policies.google.com/technologies/ads">how Google uses information in ads</a>.</p>
+<h2>Questions</h2><p>Call <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> or message us on <a href="https://wa.me/{WA}">WhatsApp</a>.</p>
+</div></section>'''
+write(p,page(p,"Privacy | MaxAlign Dental, Marathahalli","How MaxAlign Dental Clinic handles booking requests and website usage data, including Microsoft Clarity and Google Ads.",body,[ORG,crumbs_ld(items)]))
 
 # ---------- CONTACT
 p='contact'; items=[("Home",""),("Visit and contact",p)]
