@@ -3,9 +3,12 @@
    No names or phone numbers are sent; Clarity masks form fields by default. */
 (function(){
 'use strict';
-var CLARITY_ID='__CLARITY_ID__';
-if(location.hostname!=='www.maxaligndental.com'||CLARITY_ID.indexOf('__')===0)return;
+var CLARITY_ID='zvtl1tptkd';
+if(location.hostname!=='www.maxaligndental.com'||!CLARITY_ID)return;
 if(navigator.webdriver)return;
+
+/* Keep the booking form (treatment, name, mobile) out of recordings entirely */
+[].forEach.call(document.querySelectorAll('.book, form'),function(el){el.setAttribute('data-clarity-mask','True')});
 
 (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
  t=l.createElement(r);t.async=1;t.src='https://www.clarity.ms/tag/'+i;
