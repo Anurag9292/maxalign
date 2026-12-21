@@ -463,3 +463,7 @@ sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.o
 open(os.path.join(OUT,'sitemap.xml'),'w').write(sm)
 open(os.path.join(OUT,'robots.txt'),'w').write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 print("pages:",len(urls))
+
+# ---------- ad landing + booking flow (/book/...), noindex, not in the sitemap
+import funnel
+print("book pages:", funnel.build(OUT))

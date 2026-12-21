@@ -1,0 +1,1228 @@
+{
+ "_how_to_add_photos": "Put new photos in generator/assets/img/stories/ (JPG, about 1200px wide). Add a clinic photo to clinic_photos, a before/after to a story's compare pair, or a new story to stories and list its id under a treatment's stories (one id per answer to question 1). Then rebuild.",
+ "clinic_photos": [
+  [
+   "reception.jpg",
+   "Reception"
+  ],
+  [
+   "operatory.jpg",
+   "Treatment room"
+  ],
+  [
+   "lounge.jpg",
+   "Waiting lounge"
+  ],
+  [
+   "front-desk.jpg",
+   "Front desk"
+  ],
+  [
+   "exterior.jpg",
+   "Munnekollal Main Road"
+  ]
+ ],
+ "treatments": {
+  "rootcanal": {
+   "who": "A throbbing toothache that kept them up. They search late at night.",
+   "tab": "Root canal",
+   "q": "root canal treatment near me",
+   "scene": "rootcanal",
+   "hero": "chairside.jpg",
+   "h1": "Tooth pain? We can see you today",
+   "lead": "Gentle root canal treatment under local anaesthesia, then a crown to protect the tooth. Most treatments take one or two visits.",
+   "facts": [
+    [
+     "Today",
+     "Same-day pain visits"
+    ],
+    [
+     "Numbed",
+     "Local anaesthesia"
+    ],
+    [
+     "1 to 2",
+     "Visits for most cases"
+    ]
+   ],
+   "sceneCap": "The infection is cleaned out, sealed and capped with a crown.",
+   "q1": {
+    "h": "What's happening?",
+    "o": [
+     [
+      "Constant toothache",
+      "Throbbing, keeps you up",
+      "bolt"
+     ],
+     [
+      "Pain with hot or cold",
+      "Lingers after drinking",
+      "hot"
+     ],
+     [
+      "Swelling or a gum boil",
+      "Near the tooth",
+      "swell"
+     ],
+     [
+      "A dentist said I need one",
+      "Second opinion or treatment",
+      "doc"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "How soon do you need to be seen?",
+    "o": [
+     [
+      "Today, I'm in pain",
+      "We'll show today's earliest times",
+      "bolt",
+      {
+       "urgent": 1
+      }
+     ],
+     [
+      "This week",
+      "Pick a day that suits you",
+      "cal"
+     ],
+     [
+      "Just exploring",
+      "I want to understand first",
+      "help"
+     ]
+    ]
+   },
+   "plan": "Root canal treatment and a crown",
+   "time": "1 to 2 visits",
+   "visits": "Crown fitted about a week later",
+   "steps": [
+    [
+     "Pain relief first",
+     "Check-up and X-ray; we stop the pain the same day."
+    ],
+    [
+     "Clean and seal",
+     "The infected nerve is removed under anaesthesia and the canals sealed."
+    ],
+    [
+     "Crown",
+     "A crown protects the tooth so it lasts."
+    ],
+    [
+     "Check-up",
+     "A quick review to make sure it has settled."
+    ]
+   ],
+   "ba": [
+    "stories/crown-1.jpg",
+    "stories/crown-5.jpg",
+    "Before: gum boil",
+    "After: healed, crowned"
+   ],
+   "baCap": "An infected front tooth treated and crowned.",
+   "reason": "Root canal / tooth pain",
+   "slug": "root-canal",
+   "more": "services/root-canal-treatment",
+   "stories": [
+    "rct",
+    "rct",
+    "crowns",
+    "rct"
+   ]
+  },
+  "implants": {
+   "who": "Lost a back tooth a while ago and can't chew properly.",
+   "tab": "Implants",
+   "q": "dental implants marathahalli",
+   "scene": "implant",
+   "hero": "chairside.jpg",
+   "h1": "Fixed teeth that look and feel like your own",
+   "lead": "Dental implants for one missing tooth or several, planned from an X-ray at your first visit.",
+   "facts": [
+    [
+     "Fixed",
+     "No removable plate"
+    ],
+    [
+     "X-ray",
+     "Plan at first visit"
+    ],
+    [
+     "Natural",
+     "Matched to your teeth"
+    ]
+   ],
+   "sceneCap": "A post sits in the jaw and a crown is fitted on top.",
+   "q1": {
+    "h": "What do you need to replace?",
+    "o": [
+     [
+      "One missing tooth",
+      "Gap from an old extraction",
+      "gap"
+     ],
+     [
+      "Several teeth",
+      "Two or more missing",
+      "tooth"
+     ],
+     [
+      "A loose denture",
+      "Want something fixed",
+      "crown"
+     ],
+     [
+      "A tooth that needs removing",
+      "Broken or badly decayed",
+      "broken"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "What matters most to you?",
+    "o": [
+     [
+      "Looks natural",
+      "Nobody can tell",
+      "eye"
+     ],
+     [
+      "Lasts for years",
+      "A long-term fix",
+      "clock"
+     ],
+     [
+      "Cost and EMI",
+      "Understand the price",
+      "rupee"
+     ],
+     [
+      "Not sure yet",
+      "Help me choose",
+      "help"
+     ]
+    ]
+   },
+   "plan": "Dental implant and crown",
+   "time": "3 to 6 months in total",
+   "visits": "Most of that is healing time",
+   "steps": [
+    [
+     "X-ray and check-up",
+     "We check bone and gum health."
+    ],
+    [
+     "Implant placed",
+     "A short procedure under local anaesthesia."
+    ],
+    [
+     "Healing",
+     "The implant bonds with the bone."
+    ],
+    [
+     "Crown fitted",
+     "A tooth-coloured crown made to match."
+    ]
+   ],
+   "ba": [
+    "stories/implant-xray.jpg",
+    "stories/implant-crown.jpg",
+    "Implant in the bone",
+    "Crown fitted"
+   ],
+   "baCap": "A missing molar replaced with an implant.",
+   "reason": "Dental implants",
+   "slug": "dental-implants",
+   "more": "services/dental-implants",
+   "stories": [
+    "implant",
+    "implant",
+    "implant",
+    "implant"
+   ]
+  },
+  "fillings": {
+   "who": "Food keeps getting stuck and a tooth twinges with sweets.",
+   "tab": "Cavity / fillings",
+   "q": "cavity filling near me",
+   "scene": "filling",
+   "hero": "chairside.jpg",
+   "h1": "Tooth-coloured fillings, done the same day",
+   "lead": "Cavities found early can be filled in a single visit, with a filling that matches your tooth.",
+   "facts": [
+    [
+     "1 visit",
+     "For most fillings"
+    ],
+    [
+     "Tooth-coloured",
+     "Nobody can tell"
+    ],
+    [
+     "Same day",
+     "When possible"
+    ]
+   ],
+   "sceneCap": "The decay is removed and a filling seals the tooth.",
+   "q1": {
+    "h": "What are you noticing?",
+    "o": [
+     [
+      "A hole or dark spot",
+      "On a tooth",
+      "tooth"
+     ],
+     [
+      "Food gets stuck",
+      "Between teeth",
+      "gap"
+     ],
+     [
+      "Sensitive to sweet or cold",
+      "A quick sharp twinge",
+      "hot"
+     ],
+     [
+      "An old filling broke",
+      "Or fell out",
+      "broken"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "How soon do you need to be seen?",
+    "o": [
+     [
+      "Today, it hurts",
+      "Show today's earliest times",
+      "bolt",
+      {
+       "urgent": 1
+      }
+     ],
+     [
+      "This week",
+      "Pick a day that suits you",
+      "cal"
+     ],
+     [
+      "Just exploring",
+      "I want to understand first",
+      "help"
+     ]
+    ]
+   },
+   "plan": "Check-up and tooth-coloured filling",
+   "time": "One visit, 30 to 60 minutes",
+   "visits": "Deeper cavities may need a root canal",
+   "steps": [
+    [
+     "Check-up and X-ray",
+     "We find every cavity, not just the one you feel."
+    ],
+    [
+     "Numb the tooth",
+     "Local anaesthesia if needed."
+    ],
+    [
+     "Clean and fill",
+     "Decay removed, filled in a matching shade."
+    ],
+    [
+     "Bite check",
+     "We adjust so it feels normal."
+    ]
+   ],
+   "solo": [
+    "intraoral.jpg",
+    "We show you the cavity on the intraoral camera before we start."
+   ],
+   "reason": "Filling / cavity",
+   "slug": "cavity-filling",
+   "more": "services/cavity-treatment",
+   "stories": []
+  },
+  "braces": {
+   "who": "A parent sees their child's bite looks off, or an adult with crowded teeth.",
+   "tab": "Braces",
+   "q": "braces near me",
+   "scene": "braces",
+   "hero": "work-1.jpg",
+   "h1": "Braces from an MDS orthodontist in Marathahalli",
+   "lead": "Metal and tooth-coloured ceramic braces for adults and children, planned and adjusted by the same orthodontist every visit.",
+   "facts": [
+    [
+     "MDS",
+     "Orthodontist, not a GP"
+    ],
+    [
+     "Metal or ceramic",
+     "Your choice"
+    ],
+    [
+     "Kids & adults",
+     "From age 7 up"
+    ]
+   ],
+   "sceneCap": "Brackets and a wire guide the teeth into line.",
+   "q1": {
+    "h": "Who are the braces for?",
+    "o": [
+     [
+      "For me",
+      "Adult or working professional",
+      "tooth"
+     ],
+     [
+      "For my child",
+      "Age 7 to 17",
+      "child"
+     ],
+     [
+      "For my teenager",
+      "Teen with crowding or gaps",
+      "child"
+     ],
+     [
+      "Just exploring",
+      "Comparing options",
+      "help"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "What matters most to you?",
+    "o": [
+     [
+      "Lowest cost",
+      "Metal braces",
+      "rupee"
+     ],
+     [
+      "Less visible",
+      "Tooth-coloured ceramic",
+      "eye"
+     ],
+     [
+      "Not visible at all",
+      "Clear aligners instead",
+      "spark",
+      {
+       "alt": "aligners"
+      }
+     ],
+     [
+      "Not sure yet",
+      "Help me choose",
+      "help"
+     ]
+    ]
+   },
+   "plan": "Metal or ceramic braces",
+   "alt": {
+    "aligners": "Clear aligners, or ceramic braces"
+   },
+   "time": "12 to 24 months",
+   "visits": "Adjustments every 4 to 6 weeks",
+   "steps": [
+    [
+     "Check-up and records",
+     "Photos, X-ray and a look at your bite."
+    ],
+    [
+     "Your plan",
+     "Options, timeline and full cost explained before you decide."
+    ],
+    [
+     "Braces on",
+     "Fitted in one visit, adjusted every 4 to 6 weeks."
+    ],
+    [
+     "Retainers",
+     "Keep the result for good."
+    ]
+   ],
+   "ba": [
+    "stories/crowding-1.jpg",
+    "stories/crowding-2.jpg",
+    "Before",
+    "During treatment"
+   ],
+   "baCap": "Severe crowding with high canines.",
+   "reason": "Braces",
+   "slug": "braces",
+   "more": "services/orthodontic-treatment",
+   "stories": [
+    "crowding",
+    "child",
+    "deepbite",
+    "openbite"
+   ]
+  },
+  "aligners": {
+   "who": "Wants straighter teeth on a budget, without metal braces.",
+   "tab": "Clear aligners",
+   "q": "clear aligners marathahalli",
+   "scene": "aligners",
+   "hero": "work-1.jpg",
+   "h1": "Invisible aligners, for every budget",
+   "lead": "Clear, removable aligners planned by an orthodontist. We'll show you the options, from Invisalign to more affordable brands.",
+   "facts": [
+    [
+     "Removable",
+     "Eat what you like"
+    ],
+    [
+     "22 h",
+     "A day to wear them"
+    ],
+    [
+     "Options",
+     "For every budget"
+    ]
+   ],
+   "sceneCap": "The tray moves each tooth a little at a time.",
+   "q1": {
+    "h": "What would you like to fix?",
+    "o": [
+     [
+      "Crooked or crowded teeth",
+      "Overlapping or twisted",
+      "tooth"
+     ],
+     [
+      "Gaps between teeth",
+      "Spaces you can see",
+      "gap"
+     ],
+     [
+      "Teeth that stick out",
+      "Front teeth pushed forward",
+      "arrow"
+     ],
+     [
+      "Teeth moved after braces",
+      "Relapse",
+      "bite"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "What matters most to you?",
+    "o": [
+     [
+      "Nobody should notice",
+      "Clear and removable",
+      "eye"
+     ],
+     [
+      "Keeping the cost down",
+      "Compare with braces too",
+      "rupee",
+      {
+       "alt": "braces"
+      }
+     ],
+     [
+      "Finishing sooner",
+      "Fewer months",
+      "clock"
+     ],
+     [
+      "Not sure yet",
+      "Help me choose",
+      "help"
+     ]
+    ]
+   },
+   "plan": "Clear aligners",
+   "alt": {
+    "braces": "Clear aligners or braces: we'll compare both"
+   },
+   "time": "6 to 18 months",
+   "visits": "Check-ups every 6 to 8 weeks",
+   "steps": [
+    [
+     "Scan",
+     "A quick digital scan of your teeth and bite."
+    ],
+    [
+     "Compare options",
+     "Brands, timelines and cost side by side."
+    ],
+    [
+     "Wear and switch",
+     "New trays every 1 to 2 weeks, about 22 hours a day."
+    ],
+    [
+     "Keep it",
+     "A retainer holds your new smile in place."
+    ]
+   ],
+   "solo": [
+    "stories/aligner-2.jpg",
+    "A clear aligner tray: thin, removable and hard to spot."
+   ],
+   "reason": "Clear aligners",
+   "slug": "clear-aligners",
+   "more": "services/invisible-aligners",
+   "stories": [
+    "smile",
+    "smile",
+    "smile",
+    "smile"
+   ]
+  },
+  "invisalign": {
+   "who": "A working professional who wants straight teeth without anyone at work noticing.",
+   "tab": "Invisalign",
+   "q": "invisalign marathahalli",
+   "scene": "aligners",
+   "hero": "work-1.jpg",
+   "h1": "Invisalign, planned by an orthodontist",
+   "lead": "Genuine Invisalign from a certified provider. Dr. Ayushi Verma, MDS, plans every move and checks your progress in person.",
+   "facts": [
+    [
+     "Certified",
+     "Invisalign provider"
+    ],
+    [
+     "3D preview",
+     "See the result first"
+    ],
+    [
+     "MDS",
+     "Orthodontist plans it"
+    ]
+   ],
+   "sceneCap": "The tray moves each tooth a little at a time.",
+   "q1": {
+    "h": "What would you like to fix?",
+    "o": [
+     [
+      "Crooked or crowded teeth",
+      "Overlapping or twisted",
+      "tooth"
+     ],
+     [
+      "Gaps between teeth",
+      "Spaces you can see",
+      "gap"
+     ],
+     [
+      "Teeth that stick out",
+      "Front teeth pushed forward",
+      "arrow"
+     ],
+     [
+      "My bite feels off",
+      "Teeth don't meet evenly",
+      "bite"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "What matters most to you?",
+    "o": [
+     [
+      "Nobody should notice",
+      "Clear and removable",
+      "eye"
+     ],
+     [
+      "Finishing sooner",
+      "Fewer months in treatment",
+      "clock"
+     ],
+     [
+      "Keeping the cost down",
+      "Compare other aligners too",
+      "rupee",
+      {
+       "alt": "budget"
+      }
+     ],
+     [
+      "Not sure yet",
+      "Help me choose",
+      "help"
+     ]
+    ]
+   },
+   "plan": "Invisalign clear aligners",
+   "alt": {
+    "budget": "Invisalign, or other clear aligners"
+   },
+   "time": "6 to 18 months",
+   "visits": "Check-ups every 6 to 8 weeks",
+   "steps": [
+    [
+     "3D scan",
+     "A quick digital scan of your teeth and bite. No messy moulds."
+    ],
+    [
+     "See your 3D plan",
+     "Watch your teeth move on screen before you commit."
+    ],
+    [
+     "Wear and switch",
+     "New trays every 1 to 2 weeks, about 22 hours a day."
+    ],
+    [
+     "Keep it",
+     "A retainer holds your new smile in place."
+    ]
+   ],
+   "ba": [
+    "stories/smile-1.jpg",
+    "stories/smile-2.jpg",
+    "Before",
+    "After"
+   ],
+   "baCap": "Mild crowding of the front teeth, lined up.",
+   "reason": "Invisalign",
+   "slug": "invisalign",
+   "more": "services/invisible-aligners",
+   "stories": [
+    "aligners",
+    "aligners",
+    "aligners",
+    "aligners"
+   ]
+  },
+  "wisdom": {
+   "who": "Pain at the back of the jaw, and it's hard to open wide.",
+   "tab": "Wisdom tooth removal",
+   "q": "wisdom tooth extraction near me",
+   "scene": "emergency",
+   "hero": "chairside.jpg",
+   "h1": "Wisdom tooth pain? Let's sort it out",
+   "lead": "An X-ray shows exactly how the tooth sits. Many come out in one short visit under local anaesthesia; impacted ones need a small surgical procedure.",
+   "facts": [
+    [
+     "X-ray",
+     "At your first visit"
+    ],
+    [
+     "Numbed",
+     "Local anaesthesia"
+    ],
+    [
+     "3 to 5 days",
+     "Typical recovery"
+    ]
+   ],
+   "sceneCap": "Pain? We see you the same day.",
+   "q1": {
+    "h": "What's happening?",
+    "o": [
+     [
+      "Pain at the back of my jaw",
+      "Behind the last tooth",
+      "bolt"
+     ],
+     [
+      "Swollen gum over the tooth",
+      "Hard to open wide",
+      "swell"
+     ],
+     [
+      "It's coming in sideways",
+      "Pushing other teeth",
+      "arrow"
+     ],
+     [
+      "A dentist said remove it",
+      "Second opinion or treatment",
+      "doc"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "How soon do you need to be seen?",
+    "o": [
+     [
+      "Today, I'm in pain",
+      "Show today's earliest times",
+      "bolt",
+      {
+       "urgent": 1
+      }
+     ],
+     [
+      "This week",
+      "Pick a day that suits you",
+      "cal"
+     ],
+     [
+      "Just exploring",
+      "I want to understand first",
+      "help"
+     ]
+    ]
+   },
+   "plan": "X-ray and wisdom tooth removal",
+   "time": "1 to 2 visits",
+   "visits": "Quick review a week later",
+   "steps": [
+    [
+     "Check-up and X-ray",
+     "We see the tooth's position and nearby nerves."
+    ],
+    [
+     "Your options",
+     "Simple extraction or minor surgery, and the full cost."
+    ],
+    [
+     "Removal",
+     "Under local anaesthesia; most take under an hour."
+    ],
+    [
+     "Aftercare",
+     "Clear instructions, and a review visit."
+    ]
+   ],
+   "solo": [
+    "chairside.jpg",
+    "Your X-ray is explained on screen before anything is decided."
+   ],
+   "reason": "Wisdom tooth removal",
+   "slug": "wisdom-tooth-removal",
+   "more": "services/emergency-dental-care",
+   "stories": []
+  },
+  "nearme": {
+   "who": "New to Marathahalli and needs a dentist open today.",
+   "tab": "Dentist near me",
+   "q": "dentist near me open now",
+   "scene": "emergency",
+   "hero": "operatory.jpg",
+   "h1": "A dentist in Marathahalli, open today",
+   "lead": "Check-ups, toothache, cleaning, braces and implants, all in one clinic on Munnekollal Main Road.",
+   "facts": [
+    [
+     "4.9 ★",
+     "159 Google reviews"
+    ],
+    [
+     "Open daily",
+     "10 AM to 8:30 PM"
+    ],
+    [
+     "1 clinic",
+     "All treatments"
+    ]
+   ],
+   "sceneCap": "Pain? We see you the same day.",
+   "q1": {
+    "h": "What brings you in?",
+    "o": [
+     [
+      "Toothache",
+      "It hurts now",
+      "bolt"
+     ],
+     [
+      "Broken or chipped tooth",
+      "Needs fixing",
+      "broken"
+     ],
+     [
+      "Check-up and cleaning",
+      "Routine visit",
+      "spark"
+     ],
+     [
+      "Something else",
+      "Braces, implants, other",
+      "help"
+     ]
+    ]
+   },
+   "q2": {
+    "h": "How soon do you need to be seen?",
+    "o": [
+     [
+      "Today",
+      "Show today's earliest times",
+      "bolt",
+      {
+       "urgent": 1
+      }
+     ],
+     [
+      "This week",
+      "Pick a day that suits you",
+      "cal"
+     ],
+     [
+      "No rush",
+      "Just planning ahead",
+      "clock"
+     ]
+    ]
+   },
+   "plan": "A check-up with Dr. Ayushi",
+   "time": "About 30 minutes",
+   "visits": "Treatment the same day where possible",
+   "steps": [
+    [
+     "Check-up",
+     "Teeth and gums examined, X-ray if needed."
+    ],
+    [
+     "On screen",
+     "We show you what we see on the intraoral camera."
+    ],
+    [
+     "Your options",
+     "Every option and its cost explained."
+    ],
+    [
+     "Treatment",
+     "Same day where possible, or booked at a time that suits you."
+    ]
+   ],
+   "solo": [
+    "exterior.jpg",
+    "Find us on Munnekollal Main Road, with parking at the building."
+   ],
+   "reason": "Check-up / dental problem",
+   "slug": "dentist",
+   "more": "services",
+   "stories": []
+  }
+ },
+ "stories": {
+  "crowding": {
+   "id": "crowding",
+   "tag": "Braces",
+   "title": "“I hid my smile because my teeth were so crowded.”",
+   "who": "Adult, severe crowding with high canines",
+   "time": "18–24 months",
+   "ch": [
+    [
+     "What they wanted",
+     "stories/crowding-1.jpg",
+     "Their canines sat high above the other teeth and the front teeth overlapped. Flossing was hard, and they had stopped smiling with their mouth open in photos."
+    ],
+    [
+     "Treatment starts",
+     "stories/crowding-1.jpg",
+     "There wasn't room in the jaw for every tooth, so four premolars were removed to make space. Braces went on both arches the same week: tooth-coloured on top, so they were less noticeable at work."
+    ],
+    [
+     "How it progressed",
+     "stories/crowding-2.jpg",
+     "Within months the high canines came down into the arch and the overlaps unravelled into a smooth curve. Visits every 4–6 weeks to change the wires."
+    ],
+    [
+     "The finish",
+     "stories/crowding-2.jpg",
+     "The remaining spaces are closed, the bite is fine-tuned, and retainers keep everything in place. The patient now smiles with their teeth in every photo."
+    ]
+   ],
+   "compare": [
+    "stories/crowding-1.jpg",
+    "stories/crowding-2.jpg"
+   ],
+   "labels": [
+    "Before",
+    "During treatment"
+   ]
+  },
+  "deepbite": {
+   "id": "deepbite",
+   "tag": "Braces",
+   "title": "“My top teeth covered my bottom teeth completely.”",
+   "who": "Teen, deep bite with tipped-back front teeth",
+   "time": "12–20 months",
+   "ch": [
+    [
+     "What they wanted",
+     "stories/deepbite-1.jpg",
+     "The two front teeth tipped backwards and the top teeth hid the lower ones when biting. The lower teeth were starting to rub against the gum behind the top teeth."
+    ],
+    [
+     "Treatment starts",
+     "stories/deepbite-1.jpg",
+     "Braces on the upper teeth with a light, flexible wire to start bringing the front teeth forward and level the bite."
+    ],
+    [
+     "How it progressed",
+     "stories/deepbite-2.jpg",
+     "Two months in, the front teeth are already upright and the smile line is even. This is the stage where most patients notice the change themselves."
+    ],
+    [
+     "The finish",
+     "stories/deepbite-2.jpg",
+     "The lower teeth are aligned too, the bite is opened so the teeth meet evenly, and the patient moves into retainers."
+    ]
+   ],
+   "compare": [
+    "stories/deepbite-1.jpg",
+    "stories/deepbite-2.jpg"
+   ],
+   "labels": [
+    "Before",
+    "After 2 months"
+   ]
+  },
+  "openbite": {
+   "id": "openbite",
+   "tag": "Ceramic braces",
+   "title": "“My front teeth didn't meet, so I couldn't bite into food.”",
+   "who": "Adult, anterior open bite",
+   "time": "12–24 months",
+   "ch": [
+    [
+     "What they wanted",
+     "stories/openbite-1.jpg",
+     "When they bit down, the upper and lower front teeth didn't touch. Biting into a sandwich or a dosa meant tearing it with the side teeth."
+    ],
+    [
+     "Treatment starts",
+     "stories/openbite-1.jpg",
+     "A full check of the bite and habits like tongue thrusting, then tooth-coloured ceramic braces, so treatment stayed discreet at work."
+    ],
+    [
+     "How it progressed",
+     "stories/openbite-2.jpg",
+     "The front teeth were brought together vertically, helped by small elastics worn at home between visits."
+    ],
+    [
+     "The finish",
+     "stories/openbite-2.jpg",
+     "The front teeth now overlap and meet properly. The patient can bite normally again, and retainers hold the new bite."
+    ]
+   ],
+   "compare": [
+    "stories/openbite-1.jpg",
+    "stories/openbite-2.jpg"
+   ],
+   "labels": [
+    "Before",
+    "With braces"
+   ]
+  },
+  "child": {
+   "id": "child",
+   "tag": "Early treatment",
+   "title": "“We noticed gaps and that her bite looked off.”",
+   "who": "Child, spacing and anterior crossbite",
+   "time": "4–9 months",
+   "ch": [
+    [
+     "What the parents wanted",
+     "stories/crossbite-1.jpg",
+     "Gaps between the front teeth, and the upper teeth were not sitting in front of the lower ones. Left alone, this can wear teeth and affect how the jaw grows."
+    ],
+    [
+     "Treatment starts",
+     "stories/crossbite-1.jpg",
+     "A short, simple “2x4” brace: brackets on the four upper front teeth and the first molars, fitted at around age 8."
+    ],
+    [
+     "How it progressed",
+     "stories/crossbite-2.jpg",
+     "A spring wire moved the upper teeth forward and closed the gaps. Visits were quick, and most children forget the brace is there within a week."
+    ],
+    [
+     "The finish",
+     "stories/crossbite-2.jpg",
+     "The gaps are closed and the upper teeth sit in front of the lower ones. Done in months, not years, with check-ups as the adult teeth come in."
+    ]
+   ],
+   "compare": [
+    "stories/crossbite-1.jpg",
+    "stories/crossbite-2.jpg"
+   ],
+   "labels": [
+    "Before",
+    "After"
+   ]
+  },
+  "smile": {
+   "id": "smile",
+   "tag": "Alignment",
+   "title": "“I wanted my smile to look even in photos.”",
+   "who": "Adult, mild crowding of the front teeth",
+   "time": "6–12 months",
+   "ch": [
+    [
+     "What they wanted",
+     "stories/smile-1.jpg",
+     "Slightly crooked, overlapping front teeth that made the smile look uneven. Nothing painful, just something they noticed every time they saw a photo."
+    ],
+    [
+     "Treatment starts",
+     "stories/smile-1.jpg",
+     "A scan and a smile plan showing how the teeth would move, then a short course of alignment."
+    ],
+    [
+     "How it progressed",
+     "stories/smile-2.jpg",
+     "Small, steady movements every few weeks lined up the front teeth."
+    ],
+    [
+     "The finish",
+     "stories/smile-2.jpg",
+     "An even, natural-looking smile line. A thin retainer behind the front teeth keeps it that way."
+    ]
+   ],
+   "compare": [
+    "stories/smile-1.jpg",
+    "stories/smile-2.jpg"
+   ],
+   "labels": [
+    "Before",
+    "After"
+   ]
+  },
+  "aligners": {
+   "id": "aligners",
+   "tag": "Invisalign & clear aligners",
+   "title": "“I wanted straight teeth without anyone at work knowing.”",
+   "who": "Working professional, clear aligners",
+   "time": "6–18 months",
+   "last": "chairside",
+   "ch": [
+    [
+     "What they wanted",
+     "stories/aligner-2.jpg",
+     "Straighter teeth, but no metal. Meetings and client calls every day, so the treatment had to be close to invisible."
+    ],
+    [
+     "Treatment starts",
+     "chairside.jpg",
+     "A 3D scan maps every tooth, and the orthodontist walks through the plan on screen, showing how each tooth will move. Tiny tooth-coloured attachments are added so the aligners can grip."
+    ],
+    [
+     "How it progressed",
+     "stories/aligner-4.jpg",
+     "A new set of clear aligners every 1–2 weeks, each moving the teeth a fraction of a millimetre. Worn 20–22 hours a day; out to eat and brush. Colleagues never noticed."
+    ],
+    [
+     "The finish",
+     "with-patient.jpg",
+     "The last aligner is done. The patient takes home a retainer kit to wear at night, so the result stays put."
+    ]
+   ],
+   "compare": null,
+   "labels": [
+    "Planning",
+    "Wearing aligners"
+   ]
+  },
+  "rct": {
+   "id": "rct",
+   "tag": "Root canal treatment",
+   "title": "“The toothache kept me up all night.”",
+   "who": "Adult, infected lower molar",
+   "time": "1–2 visits, crown a week later",
+   "last": "work-1",
+   "ch": [
+    [
+     "What they wanted",
+     "intraoral.jpg",
+     "A throbbing pain in a back tooth that got worse at night and with anything hot. Painkillers had stopped working, and they were afraid a root canal would hurt."
+    ],
+    [
+     "Treatment starts",
+     "work-1.jpg",
+     "An X-ray showed the infection had reached the nerve. Under local anaesthesia, the tooth was numbed fully before anything began. Most patients feel only pressure, not pain."
+    ],
+    [
+     "How it progressed",
+     "stories/rct-xray.jpg",
+     "The infected nerve was cleaned out, every canal shaped and sealed. The pain settled within a day, and the X-ray confirmed each canal was filled to the tip."
+    ],
+    [
+     "The finish",
+     "stories/crown-model.jpg",
+     "A custom crown was fitted to protect the treated tooth, so it can chew normally for many years."
+    ]
+   ],
+   "compare": null,
+   "labels": [
+    "Root canal",
+    "Crown fitted"
+   ]
+  },
+  "implant": {
+   "id": "implant",
+   "tag": "Dental implants",
+   "title": "“I lost a back tooth and couldn't chew properly.”",
+   "who": "Adult, one missing lower tooth",
+   "time": "3–6 months",
+   "last": "chairside",
+   "ch": [
+    [
+     "What they wanted",
+     "operatory.jpg",
+     "A missing back tooth meant chewing only on one side. They wanted something fixed that felt like a real tooth, not a removable denture, and didn't want the teeth next to it cut down for a bridge."
+    ],
+    [
+     "Treatment starts",
+     "dr-ayushi.jpg",
+     "A consultation, X-rays and a check of the bone. The full cost and timeline were explained before anything began. The implant went in under local anaesthesia in a single visit."
+    ],
+    [
+     "How it progressed",
+     "stories/implant-xray.jpg",
+     "Over about three months, the bone grew firmly around the implant. A follow-up X-ray confirmed it was ready for the final tooth."
+    ],
+    [
+     "The finish",
+     "stories/implant-crown.jpg",
+     "A crown matched to the neighbouring teeth was fixed on the implant. It looks, feels and chews like a natural tooth."
+    ]
+   ],
+   "compare": null,
+   "labels": [
+    "Planning",
+    "Final crown"
+   ]
+  },
+  "crowns": {
+   "id": "crowns",
+   "tag": "Crowns & smile makeover",
+   "title": "“My old crowns looked fake and my gum kept swelling.”",
+   "who": "Adult, two old front crowns replaced",
+   "time": "2–3 weeks",
+   "last": null,
+   "ch": [
+    [
+     "What they wanted",
+     "stories/crown-1.jpg",
+     "Two old front crowns that were too big, the wrong shade, and had a recurring gum boil above them. They wanted front teeth that looked natural again."
+    ],
+    [
+     "Treatment starts",
+     "stories/crown-2.jpg",
+     "The old crowns were removed, the gum problem treated, and the gum line evened out so the new teeth would look proportionate."
+    ],
+    [
+     "How it progressed",
+     "stories/crown-4.jpg",
+     "New porcelain crowns were made in a natural shade and shape and tried in, adjusted for the bite and the smile line."
+    ],
+    [
+     "The finish",
+     "stories/crown-5.jpg",
+     "Two natural-looking front teeth, healthy gums, and a smile that no longer looks like dental work."
+    ]
+   ],
+   "compare": [
+    "stories/crown-1.jpg",
+    "stories/crown-5.jpg"
+   ],
+   "labels": [
+    "Before",
+    "After"
+   ]
+  }
+ }
+}
