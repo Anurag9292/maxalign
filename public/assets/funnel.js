@@ -103,7 +103,7 @@ const V={
  details:()=>{const d=days()[S.day];return `${hdr()}${prog(6,'Your details')}<div class="pad grow"><h2 class="qh">Almost there</h2>
   <div class="recap">${ic('cal')}<div><b>${esc(d.long)}, ${fmt(S.slot)}</b><br>${esc(planName())}</div><button data-go="time" type="button">Change</button></div>
   <form id="f" novalidate data-clarity-mask="True"><label class="field"><span>Your name</span><input id="nm" autocomplete="name" value="${esc(S.name)}"></label>
-  <label class="field"><span>Mobile number</span><span class="ph"><em>+91</em><input id="pn" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" value="${esc(S.phone)}" placeholder="98xxxxxxxx"></span></label>
+  <label class="field"><span>Mobile number</span><span class="ph"><em>+91</em><input id="pn" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" value="${esc(S.phone)}" placeholder="98xxxxxxxx"></span></label>
   <label class="field"><span>Anything we should know? <span class="tiny">(optional)</span></span><textarea id="nt" rows="2" placeholder="e.g. sensitive to cold">${esc(S.note)}</textarea></label>
   <p class="err" id="er" role="alert"></p></form>
   <p class="tiny">Next, WhatsApp opens with your request ready to send. We only use your number for this appointment.</p></div>
@@ -168,7 +168,7 @@ app.addEventListener('click',e=>{
  if(b.dataset.replay!=null)tls.forEach(x=>x.restart(true));
  if(b.dataset.rail){const r=cur.querySelector('[data-rail-box]');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}
 });
-app.addEventListener('input',e=>{const x=e.target;if(x.id==='pn')x.value=x.value.replace(/\D/g,'').slice(0,10);if(x.id==='nm')S.name=x.value;if(x.id==='pn')S.phone=x.value;if(x.id==='nt')S.note=x.value;
+app.addEventListener('input',e=>{const x=e.target;if(x.id==='pn'){const d=x.value.replace(/\D/g,'');x.value=(d.length>10?d.replace(/^(91|0)(?=\d{10}$)/,''):d).slice(0,10)}if(x.id==='nm')S.name=x.value;if(x.id==='pn')S.phone=x.value;if(x.id==='nt')S.note=x.value;
  if(x.matches('.ba input'))x.parentElement.style.setProperty('--p',x.value+'%')});
 app.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-rail-box]');if(r&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8})}});
 app.addEventListener('submit',e=>{e.preventDefault();submit()});
