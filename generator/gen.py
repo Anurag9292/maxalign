@@ -255,7 +255,7 @@ _hp=[q for q in ALLPOSTS if q['slug'] in ('braces-cost-bengaluru-metal-ceramic-a
 home_guides=f'<section class="band2"><div class="wrap"><div class="head"><div><h2>Answers before you visit</h2><p class="lead">Short guides to the questions patients ask us most.</p></div><a class="btn ghost" href="{rel(p,"blogs")}">All guides</a></div><div class="cards">{"".join(post_card(p,q) for q in _hp)}</div></div></section>'
 body=f'''<section class="hero" style="padding-top:clamp(20px,4vw,56px)"><div class="wrap">
 <div>{rating(p)}
-<h1>Providing complete family dental care in Marathahalli for more than 5 years now</h1>
+<h1>Complete family dental care in Marathahalli for over 5 years</h1>
 <p class="lead"><b>More than 5,000 smiles</b> is what we have earned through our dedication, professionalism and expertise.</p>
 <p class="hero-doc"><b>Dr. Ayushi Verma</b><span>MDS (Orthodontics and Dentofacial Orthopaedics)</span>Along with her team, she is there for all your dental concerns.</p>
 <ul class="facts"><li>Certified Invisalign provider</li><li>Open 7 days, 10 AM to 8:30 PM</li></ul>
