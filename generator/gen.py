@@ -121,16 +121,15 @@ def booking(path, reason=None, heading="Book your visit", h="h2"):
     chips=''.join(f'<label class="chip"><input type="radio" name="reason" id="bk-r-{i}" value="{E(r)}"><span>{E(r)}</span></label>' for i,r in enumerate(REASONS))
     return f'''<div class="book" id="book" data-reason="{E(reason or '')}">
 <form novalidate aria-label="Book an appointment">
-<{h}>{heading}</{h}>
-<p class="muted" style="margin-bottom:18px">Three quick steps. We confirm your slot on WhatsApp.</p>
-<fieldset><legend><span class="step-n"><span>1</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>What do you need?</legend><div class="chips">{chips}</div></fieldset>
-<fieldset><legend><span class="step-n"><span>2</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>When suits you?</legend><div class="chips scroll" id="bk-days"></div><div id="bk-slots"></div></fieldset>
+<{h} style="margin-bottom:18px">{heading}</{h}>
+<fieldset><legend><span class="step-n"><span>1</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>What is your dental concern?</legend><div class="chips">{chips}</div></fieldset>
+<fieldset><legend><span class="step-n"><span>2</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Which date suits you?</legend><div class="chips scroll" id="bk-days"></div><div id="bk-slots"></div></fieldset>
 <fieldset><legend><span class="step-n"><span>3</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.5l2.4 2.4 4.6-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Your details</legend><div class="fields">
 <label>Name<input id="bk-name" name="name" autocomplete="name" required></label>
 <label>Mobile number<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="98xxxxxxxx" required></label>
 </div><p class="err" role="alert"></p></fieldset>
 <button class="btn go" type="submit">Request this time on WhatsApp</button>
-<div class="alt"><span class="muted">Prefer to talk? <a href="tel:{PHONE_TEL}" data-where="booking">Call {PHONE_DISPLAY}</a></span><span class="muted">{HOURS}</span></div>
+<div class="alt"><span class="muted">Prefer to talk? <a href="tel:{PHONE_TEL}" data-where="booking">Call {PHONE_DISPLAY}</a></span></div>
 </form>
 <div class="done" aria-live="polite">
 <{h}>Almost done</{h}>
@@ -170,22 +169,22 @@ def carousel(path):
     HUES=[188,205,168,222,92,150,18,35]
     for n,t in enumerate(T[:8]):
         k="Orthodontics" if t["group"]=="ortho" else "General dentistry"
-        slides+=f'''<article class="slide"><div class="stage" style="--h:{HUES[n]}">{scenes.S[scenes.BY_SLUG[t["slug"]]]}{REPLAY}</div><div class="txt"><p class="kicker">{k}</p><h3>{E(t["short"])}</h3><p>{E(t["lead"].split(". ")[0])}.</p><ul>{''.join(f"<li>{E(x)}</li>" for x in t["suits"][:3])}</ul><div class="ctas"><a class="btn" href="{rel(path,t["slug"])}#book">Book appointment</a><a class="btn ghost" href="{rel(path,t["slug"])}">About {E(t["short"])}</a></div></div></article>'''
+        slides+=f'''<article class="slide"><div class="stage" style="--h:{HUES[n]}">{scenes.S[scenes.BY_SLUG[t["slug"]]]}{REPLAY}</div><div class="txt"><p class="kicker">{k}</p><h3>{E(t["short"])}</h3><p>{E(t["lead"].split(". ")[0])}.</p><ul>{''.join(f"<li>{E(x)}</li>" for x in t["suits"][:3])}</ul><div class="ctas"><a class="btn ghost" href="{rel(path,t["slug"])}">About {E(t["short"])}</a></div></div></article>'''
     arrow=lambda d:f'<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="{d}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    return f'''<section class="band carousel" style="padding-bottom:clamp(32px,5vw,72px)"><div class="wrap"><div class="car-head"><div><h2>What we do</h2><p class="lead" style="margin:0">Eight treatments, each shown the way it works. Swipe through.</p></div>
+    return f'''<section class="band carousel" style="padding-bottom:clamp(32px,5vw,72px)"><div class="wrap"><div class="car-head"><div><h2 style="margin:0">A small walkthrough of the procedures we undertake</h2></div>
 <div class="car-nav"><button type="button" class="prev" aria-label="Previous treatment">{arrow("M12 4l-6 6 6 6")}</button><span class="count" aria-live="polite">1 / {len(T)}</span><button type="button" class="next" aria-label="Next treatment">{arrow("M8 4l6 6-6 6")}</button></div></div></div>
 <div class="tabs" role="group" aria-label="Jump to a treatment">{tabs}</div>
 <div class="car" tabindex="0" aria-label="Treatments carousel">{slides}</div></section>'''
 
 def story(path):
-    return f'''<section class="story deep"><div class="wrap"><div class="story-grid"><div><h2>Watch a smile straighten</h2>
+    return f'''<section class="story deep"><div class="wrap"><div class="story-grid"><div><h2>Science behind a perfect smile</h2>
 <ol class="story-steps"><li class="on"><b>Scan</b><span>Dr. Ayushi examines your teeth and bite and records them.</span></li><li><b>Plan</b><span>You see where each tooth will end up before anything starts.</span></li><li><b>Move</b><span>Aligners or braces guide your teeth a little at a time.</span></li><li><b>Hold</b><span>Retainers keep your new smile exactly where it is.</span></li></ol>
-<div class="ctas"><a class="btn" href="{rel(path,'orthodontics')}#book">Book a consultation</a></div></div><div>{scenes.STORY}</div></div></div></section>'''
+<div class="ctas"><a class="btn" href="{rel(path,'orthodontics')}#book">Make a visit</a></div></div><div>{scenes.STORY}</div></div></div></section>'''
 
 def photos(path):
     im=lambda n,alt,w,h:f'<img src="{asset(path,"img/"+n)}" alt="{alt}" loading="lazy" width="{w}" height="{h}">'
     return f'''<section class="clinic"><div class="wrap"><div class="collage">
-<div class="collage-txt"><h2>Inside the clinic</h2><p class="lead">Bright rooms, painted walls and a screen by every chair, so you can see your own teeth while the dentist explains your options.</p><a class="btn ghost" href="{rel(path,'contact')}">Plan your visit</a></div>
+<div class="collage-txt"><h2>Inside the clinic</h2><p class="lead">Properly sterilized equipment and an aesthetic setup.</p></div>
 <figure class="c1" data-drift="-30">{im("operatory.jpg","Treatment room at MaxAlign Dental with two dental chairs",1500,1079)}<figcaption>Treatment room</figcaption></figure>
 <figure class="c2" data-drift="50">{im("reception.jpg","Reception and waiting area at MaxAlign Dental Clinic",825,1100)}<figcaption>Reception</figcaption></figure>
 <figure class="c3" data-drift="-70">{im("chair-mural.jpg","Dental chair with a chairside screen in front of a hand-painted leaf mural",1500,1125)}<figcaption>Your chair</figcaption></figure>
@@ -194,9 +193,9 @@ def photos(path):
 def doctor_feature(path):
     return f'''<section class="band"><div class="wrap split drf"><div class="drf-pics"><div class="arch"><img src="{asset(path,"img/dr-ayushi.jpg")}" alt="Dr. Ayushi Verma, orthodontist" loading="lazy" width="426" height="600"></div>
 <figure class="inset" data-drift="-40"><img src="{asset(path,"img/work-1.jpg")}" alt="Dr. Ayushi Verma treating a patient at MaxAlign Dental" loading="lazy" width="931" height="1300"></figure></div>
-<div><h2>Meet Dr. Ayushi Verma</h2><p class="lead">An MDS orthodontist and certified Invisalign provider. She plans every aligner and braces case herself, and patients know her for calm, detailed explanations.</p>
-<ul class="creds"><li><b>MDS</b>Orthodontics &amp; Dentofacial Orthopaedics</li><li><b>BDS</b>Bachelor of Dental Surgery</li><li><b>Invisalign</b>Certified provider</li></ul>
-<div class="ctas"><a class="btn" href="{rel(path,'drprofile')}#book">Book with Dr. Ayushi</a><a class="btn ghost" href="{rel(path,'drprofile')}">Her profile</a></div></div></div></section>'''
+<div><h2>Meet Dr. Ayushi Verma</h2><p class="lead">Known not only for her commitment to achieving the best possible clinical outcomes, but also for spending ample time with every patient so that they feel reassured and satisfied.</p>
+<ul class="creds"><li><b>MDS</b>Orthodontics and Dentofacial Orthopaedics</li><li><b>Invisalign</b>Certified Invisalign provider</li></ul>
+<div class="ctas"><a class="btn ghost" href="{rel(path,'drprofile')}">Her profile</a></div></div></div></section>'''
 
 def band(path, ortho=False):
     if ortho: n,alt,w,h,h2,txt="work-1.jpg","Dr. Ayushi Verma treating a patient at MaxAlign Dental",931,1300,"Your orthodontist, every visit","Dr. Ayushi plans your treatment and checks your progress herself, from the first scan to your retainers."
@@ -254,12 +253,12 @@ _hp=[q for q in ALLPOSTS if q['slug'] in ('braces-cost-bengaluru-metal-ceramic-a
 home_guides=f'<section class="band2"><div class="wrap"><div class="head"><div><h2>Answers before you visit</h2><p class="lead">Short guides to the questions patients ask us most.</p></div><a class="btn ghost" href="{rel(p,"blogs")}">All guides</a></div><div class="cards">{"".join(post_card(p,q) for q in _hp)}</div></div></section>'
 body=f'''<section class="hero" style="padding-top:clamp(20px,4vw,56px)"><div class="wrap">
 <div>{rating(p)}
-<h1>Dental clinic and orthodontist in Marathahalli</h1>
-<p class="lead">Invisalign, braces and complete family dental care on Munnekollal Main Road, led by orthodontist Dr. Ayushi Verma (MDS). Pick a time and we'll confirm it on WhatsApp.</p>
-<div class="ctas"><a class="btn" href="#book">Book appointment</a><a class="btn wa" href="https://wa.me/{WA}" data-where="hero">WhatsApp us</a><a class="btn ghost" href="tel:{PHONE_TEL}" data-where="hero">Call {PHONE_DISPLAY}</a></div>
-<ul class="facts"><li>MDS orthodontist</li><li>Certified Invisalign provider</li><li>Open 7 days, 10 AM to 8:30 PM</li></ul>
+<h1>Providing complete family dental care in Marathahalli for 5 years</h1>
+<p class="lead"><b>More than 5,000 smiles</b> is what we have earned through our dedication, professionalism and expertise.</p>
+<p class="hero-doc"><b>Dr. Ayushi Verma</b><span>MDS (Orthodontics and Dentofacial Orthopaedics)</span>Along with her team, she is there for all your dental concerns.</p>
+<ul class="facts"><li>Certified Invisalign provider</li><li>Open 7 days, 10 AM to 8:30 PM</li></ul>
 </div>
-<div class="pool">{booking(p, heading="Book in under a minute")}</div>
+<div class="pool">{booking(p, heading="Book Appointment")}</div>
 </div></section>
 {carousel(p)}
 {story(p)}
@@ -268,23 +267,22 @@ body=f'''<section class="hero" style="padding-top:clamp(20px,4vw,56px)"><div cla
 <section class="band2"><div class="wrap">
 <div class="stats">
 <div><div class="big-num">4.9</div><p>Average rating from 159 Google reviews</p></div>
-<div><div class="big-num">MDS</div><p>Orthodontic cases planned by a specialist orthodontist</p></div>
 <div><div class="big-num">7 days</div><p>Open every day until 8:30 PM, Sundays included</p></div>
 </div>
-<p style="margin-top:28px"><a href="{MAPS}">Read our reviews on Google</a> · <a href="{rel(p,'drprofile')}">Meet Dr. Ayushi Verma</a></p>
+<p style="margin-top:28px"><a href="{MAPS}">Read our reviews on Google</a></p>
 </div></section>
 <section class="band"><div class="wrap">
 <h2>Your first visit</h2>
 <ol class="steps" style="margin-top:28px">
-<li><h3>Book</h3><p>Choose a time on this site, WhatsApp or call. We confirm your slot.</p></li>
-<li><h3>Check-up</h3><p>A full examination, with digital X-rays only if needed.</p></li>
-<li><h3>Your options</h3><p>The dentist explains what they found and every option, with the full cost.</p></li>
-<li><h3>You decide</h3><p>Nothing starts until you're happy with the plan.</p></li>
+<li><h3>Book</h3><p>Choose a time here, WhatsApp or call.</p></li>
+<li><h3>Check-up</h3><p>A comprehensive diagnosis to understand the root cause of your concern.</p></li>
+<li><h3>Your options</h3><p>We explain the diagnosis along with the complete plan of treatment.</p></li>
+<li><h3>You decide</h3><p>Once you are fine with the plan, we go ahead.</p></li>
 </ol><figure class="widepic"><img src="{asset(p,"img/consult.jpg")}" alt="Consultation room at MaxAlign Dental with a floral mural" loading="lazy" width="1400" height="941"><figcaption>The consultation room, where every visit starts</figcaption></figure></div></section>
 {home_guides}
 <section><div class="wrap split" style="align-items:start"><div><h2>Common questions</h2><p class="lead">Still unsure? <a href="https://wa.me/{WA}" data-where="faq">Ask us on WhatsApp</a>.</p></div>{faq_html(home_faq)}</div></section>
 {visit(p)}'''
-write(p, page(p,"Dentist & Dental Clinic in Marathahalli, Bengaluru | MaxAlign",
+write(p, page(p,"Dental Clinic in Marathahalli, Bengaluru | MaxAlign",
  "MaxAlign Dental Clinic in Marathahalli: Invisalign, braces, root canals, implants and family dental care, led by MDS orthodontist Dr. Ayushi Verma. Open 7 days. Book on WhatsApp.",
  body, [ORG, faq_ld(home_faq), {"@context":"https://schema.org","@type":"WebSite","name":"MaxAlign Dental","url":SITE+"/"}]))
 
