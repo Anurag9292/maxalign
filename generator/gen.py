@@ -1,10 +1,12 @@
-import json, os, sys, html
+import hashlib, json, os, sys, html
 from urllib.parse import quote
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
 import scenes
 OUT = sys.argv[1]
 E = html.escape
+# changes with the stylesheet, so browsers don't keep using a cached old copy
+CSS_V = hashlib.sha1(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'assets','site.css'),'rb').read()).hexdigest()[:8]
 
 PROD=os.environ.get("PROD")=="1"
 def rel(frm, to):
@@ -79,7 +81,7 @@ def page(path, title, desc, body, schema=(), active=None, ogtype="website"):
 <meta name="theme-color" content="#f8f7f2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500&family=Funnel+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="{asset(path,'site.css')}">
+<link rel="stylesheet" href="{asset(path,'site.css')}?v={CSS_V}">
 {schemas}
 </head>
 <body>
@@ -194,7 +196,7 @@ def doctor_feature(path):
     return f'''<section class="band"><div class="wrap split drf"><div class="drf-pics"><div class="arch"><img src="{asset(path,"img/dr-ayushi.jpg")}" alt="Dr. Ayushi Verma, orthodontist" loading="lazy" width="426" height="600"></div>
 <figure class="inset" data-drift="-40"><img src="{asset(path,"img/work-1.jpg")}" alt="Dr. Ayushi Verma treating a patient at MaxAlign Dental" loading="lazy" width="931" height="1300"></figure></div>
 <div><h2>Meet Dr. Ayushi Verma</h2><p class="lead">Known not only for her commitment to achieving the best possible clinical outcomes, but also for spending ample time with every patient so that they feel reassured and satisfied.</p>
-<ul class="creds"><li><b>MDS</b>Orthodontics and Dentofacial Orthopaedics</li><li><b>Invisalign</b>Certified Invisalign provider</li></ul>
+<ul class="creds"><li><b>MDS</b>Orthodontics and Dentofacial Orthopaedics</li><li><b>Certified</b>Invisalign provider</li></ul>
 <div class="ctas"><a class="btn ghost" href="{rel(path,'drprofile')}">Her profile</a></div></div></div></section>'''
 
 def band(path, ortho=False):
