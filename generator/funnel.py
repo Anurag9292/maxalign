@@ -45,7 +45,7 @@ def build(out):
         data = {'t': t, 'stories': stories, 'clinic': c['clinic_photos'], 'scene': scene, 'img': '/assets/img/'}
         # keep "</script>" out of the inline JSON
         js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
-        page = PAGE.format(title=E(f"{t['h1']} | MaxAlign Dental, Marathahalli"), desc=E(t['lead']), more=t['more'],
+        page = PAGE.format(title=E(f"{t.get('title', t['h1'])} | MaxAlign Dental, Marathahalli"), desc=E(t['lead']), more=t['more'],
                            hero=t['hero'], h1=E(t['h1']), lead=E(t['lead']), data=js)
         d = os.path.join(out, 'book', t['slug'])
         os.makedirs(d, exist_ok=True)
