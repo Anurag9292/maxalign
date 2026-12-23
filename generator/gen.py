@@ -256,8 +256,8 @@ home_guides=f'<section class="band2"><div class="wrap"><div class="head"><div><h
 body=f'''<section class="hero" style="padding-top:clamp(20px,4vw,56px)"><div class="wrap">
 <div>{rating(p)}
 <h1>Complete family dental care in Marathahalli for over 5 years</h1>
-<p class="lead"><b>More than 5,000 smiles</b> is what we have earned through our dedication, professionalism and expertise.</p>
-<p class="hero-doc"><b>Dr. Ayushi Verma</b><span>MDS (Orthodontics and Dentofacial Orthopaedics)</span>She and her team take care of all your dental concerns.</p>
+<div class="hero-quote"><blockquote>“More than 5,000 smiles is what we have earned through our dedication, professionalism and expertise. My team and I are here for all your dental concerns.”</blockquote>
+<div class="by"><img src="{asset(p,"img/dr-ayushi.jpg")}" alt="" width="52" height="52"><p><b>Dr. Ayushi Verma</b>MDS (Orthodontics and Dentofacial Orthopaedics)</p></div></div>
 <ul class="facts"><li>Certified Invisalign provider</li><li>Open 7 days, 10 AM to 8:30 PM</li></ul>
 </div>
 <div class="pool">{booking(p, heading="Book Appointment")}</div>
@@ -330,7 +330,7 @@ rows=[("Discreet",[95,80,30,70]),("Handles complex cases",[70,55,100,95]),("Remo
 names=["Invisalign","Other aligners","Metal braces","Ceramic braces"]
 cmp=''.join(f'<div class="card"><h3>{n}</h3>'+''.join(f'<div class="compare" style="margin-bottom:10px"><div class="muted">{r}</div><div class="track"><div class="fill" style="width:{v[i]}%"></div></div></div>' for r,v in rows)+'</div>' for i,n in enumerate(names))
 body=f'''<section class="hero"><div class="wrap"><div>{crumbs_html(p,items)}{rating(p)}
-<h1>Orthodontist in Marathahalli</h1>
+<h1>Do you have a concern with your smile?</h1>
 <p class="lead">Invisalign, clear aligners and braces for teens and adults, planned and checked by Dr. Ayushi Verma, an MDS orthodontist and certified Invisalign provider.</p>
 <div class="ctas"><a class="btn" href="#book">Book a consultation</a><a class="btn wa" href="https://wa.me/{WA}" data-where="hero">WhatsApp us</a></div>
 <ul class="facts"><li>Teens and adults</li><li>Full cost before you start</li><li>{HOURS}</li></ul></div>
