@@ -331,7 +331,7 @@ names=["Invisalign","Other aligners","Metal braces","Ceramic braces"]
 cmp=''.join(f'<div class="card"><h3>{n}</h3>'+''.join(f'<div class="compare" style="margin-bottom:10px"><div class="muted">{r}</div><div class="track"><div class="fill" style="width:{v[i]}%"></div></div></div>' for r,v in rows)+'</div>' for i,n in enumerate(names))
 body=f'''<section class="hero"><div class="wrap"><div>{crumbs_html(p,items)}{rating(p)}
 <h1>Do you have a concern with your smile?</h1>
-<p class="lead">Invisalign, clear aligners and braces for teens and adults, planned and checked by Dr. Ayushi Verma, an MDS orthodontist and certified Invisalign provider.</p>
+<p class="lead">We provide Invisalign, clear aligners and braces for teens and adults, planned and checked by Dr. Ayushi Verma, an MDS orthodontist and certified Invisalign provider.</p>
 <div class="ctas"><a class="btn" href="#book">Book a consultation</a><a class="btn wa" href="https://wa.me/{WA}" data-where="hero">WhatsApp us</a></div>
 <ul class="facts"><li>Teens and adults</li><li>Full cost before you start</li><li>{HOURS}</li></ul></div>
 <div class="pool">{booking(p, reason="Invisalign / clear aligners", heading="Book a consultation")}</div></div></section>
