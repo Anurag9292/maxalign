@@ -45,7 +45,8 @@ def build(out):
         used = t.get('stories', []) + [tab[0] for tab in t.get('landStories', {}).get('tabs', [])]
         stories = {i: c['stories'][i] for i in used if i in c['stories']}
         scene = scenes.S.get(t['scene'], '')
-        data = {'t': t, 'stories': stories, 'clinic': c['clinic_photos'], 'scene': scene, 'img': '/assets/img/'}
+        data = {'t': t, 'stories': stories, 'clinic': c['clinic_photos'], 'scene': scene, 'img': '/assets/img/',
+                'reviews': [c['reviews'][i] for i in t.get('reviews', [])]}
         # keep "</script>" out of the inline JSON
         js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
         page = PAGE.format(title=E(f"{t.get('title', t['h1'])} | MaxAlign Dental, Marathahalli"), desc=E(t['lead']), more=t['more'],

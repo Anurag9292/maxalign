@@ -76,11 +76,16 @@ const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.ta
  ${st.compare?ba(st.compare,st.labels,'2/1'):`<div class="solo${st.cover?' cover':''}"><img src="${IMG+(st.cover||st.ch[0][1])}" alt="" loading="lazy"></div>`}
  <div class="rail chap${st.cover?' pics':''}" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
  <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div></section>`};
+/* Google reviews on the landing page; each card opens that review on Google */
+const revUrl=id=>`https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1s${id}!2m1!1s0x3bae135075e27577:0xcf30be6c865fa9ad?hl=en`;
+const reviews=()=>!F.reviews.length?'':`<section class="revs" aria-label="Google reviews"><h2>What patients say on Google</h2><p class="lsub"><b>4.9</b> <span class="st" aria-hidden="true">★★★★★</span> from <a href="${MAPS}" target="_blank" rel="noopener">160 Google reviews</a></p>
+ <div class="rail revrail" data-rail-box tabindex="0" aria-label="Reviews">${F.reviews.map(r=>`<a class="rev" href="${revUrl(r.id)}" target="_blank" rel="noopener" data-review="${esc(r.name)}"><span class="who"><span class="av" aria-hidden="true">${r.photo?`<img src="${IMG+r.photo}" alt="" loading="lazy">`:esc(r.name[0].toUpperCase())}</span><span><b>${esc(r.name)}</b><small>${esc(r.for)}</small></span></span><span class="st" role="img" aria-label="5 stars">★★★★★</span>${r.text?`<q>${esc(r.text)}</q>`:`<span class="gist">${esc(r.gist)}</span>`}<span class="go">Read the full review on Google</span></a>`).join('')}</div>
+ <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe for more reviews</span><button data-rail="-1" aria-label="Previous review">‹</button><button data-rail="1" aria-label="Next review">›</button></div></section>`;
 const optBtn=(o,k,cur,key)=>`<button class="opt${o[3]&&o[3].urgent?' urgent':''}" data-${key}="${k}" aria-pressed="${cur===k}"><span class="ic">${ic(o[2])}</span><span><b>${esc(o[0])}</b><small>${esc(o[1])}</small></span><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
 
 const V={
- land:()=>{const open=isOpen();return `${hdr(false)}<div class="hero"><img src="${IMG+t.hero}" alt="Dr. Ayushi Verma at MaxAlign Dental, Marathahalli" fetchpriority="high"><div class="chips"><span class="hpill"><span class="st">★★★★★</span>4.9 · 159 Google reviews</span><span class="hpill"><span class="dot${open?'':' shut'}"></span>${open?'Open now till 8:30 PM':'Opens 10 AM'}</span></div><h1>${esc(t.h1)}</h1></div>
-  <div class="pad grow"><p class="lead" style="margin-top:14px">${esc(t.lead)}</p><div class="facts">${t.facts.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${landStory()}${sceneBox(t.sceneCap)}
+ land:()=>{const open=isOpen();return `${hdr(false)}<div class="hero"><img src="${IMG+t.hero}" alt="Dr. Ayushi Verma at MaxAlign Dental, Marathahalli" fetchpriority="high"><div class="chips"><span class="hpill"><span class="st">★★★★★</span>4.9 · 160 Google reviews</span><span class="hpill"><span class="dot${open?'':' shut'}"></span>${open?'Open now till 8:30 PM':'Opens 10 AM'}</span></div><h1>${esc(t.h1)}</h1></div>
+  <div class="pad grow"><p class="lead" style="margin-top:14px">${esc(t.lead)}</p><div class="facts">${t.facts.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${landStory()}${reviews()}${sceneBox(t.sceneCap)}
   <p class="more"><a href="/${t.more}">Read more about this treatment</a></p></div>
   ${dock(`<button class="btn" data-go="next">Find my treatment · 30 sec ${ic('arrow')}</button>`,`<div class="row2"><a class="btn ghost" href="${TEL}" data-where="funnel-land">${phIcon} Call</a><button class="btn ghost" data-go="time">Skip to booking</button></div>`)}`},
  q1:()=>`${hdr()}${prog(1,'About you')}<div class="pad grow"><h2 class="qh">${esc(t.q1.h)}</h2><p class="qs">Tap one. It helps Dr. Ayushi prepare for your visit.</p><div class="opts">${t.q1.o.map((o,k)=>optBtn(o,k,S.a1,'a1')).join('')}</div></div>`,
@@ -94,7 +99,7 @@ const V={
   ${dock(`<button class="btn" data-go="next">Who will treat me? ${ic('arrow')}</button>`)}`},
  trust:()=>`${hdr()}${prog(4,'Your clinic')}<div class="pad grow"><h2 class="qh">You'll see Dr. Ayushi Verma</h2>
   <div class="doc"><img src="${IMG}dr-ayushi.jpg" alt="Dr. Ayushi Verma"><div><h2>Dr. Ayushi Verma</h2><p class="tiny" style="margin:0">MDS, Orthodontics and Dentofacial Orthopaedics</p><div class="creds"><span>MDS</span><span>BDS</span><span>Certified Invisalign provider</span></div></div></div>
-  <a class="rating" href="${MAPS}" target="_blank" rel="noopener"><b>4.9</b><div><span class="st">★★★★★</span><small>159 reviews on Google. Read them on Maps.</small></div></a>
+  <a class="rating" href="${MAPS}" target="_blank" rel="noopener"><b>4.9</b><div><span class="st">★★★★★</span><small>160 reviews on Google. Read them on Maps.</small></div></a>
   <h3>Inside the clinic</h3><div class="rail" data-rail-box tabindex="0" aria-label="Clinic photos">${F.clinic.map(([f,c])=>`<figure><img src="${IMG+f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
   <div class="railnav"><button data-rail="-1" aria-label="Previous photo">‹</button><button data-rail="1" aria-label="Next photo">›</button></div>
   <ul class="why"><li>The same doctor plans and checks your treatment</li><li>Options and full cost explained before you decide</li><li>Open every day, 10 AM to 8:30 PM, including Sundays</li></ul>
@@ -161,6 +166,7 @@ addEventListener('popstate',e=>{const st=e.state;if(st&&typeof st.i==='number'){
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('on'),2600)};
 
 app.addEventListener('click',e=>{
+ const rv=e.target.closest('[data-review]');if(rv)track('review_open',{review:rv.dataset.review});
  const b=e.target.closest('button,[data-go]');if(!b||!cur.contains(b))return;
  const gv=b.dataset.go;
  if(gv==='next'){if(STEPS[S.i]==='time'&&S.slot==null)return;go(nextI(),1)}
@@ -174,7 +180,7 @@ app.addEventListener('click',e=>{
  if(b.dataset.slot!=null){S.slot=+b.dataset.slot;cur.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed',s===b));const nb=cur.querySelector('.dock .btn');nb.disabled=false;nb.textContent=contLabel()}
  if(b.dataset.ls!=null){S.ls=+b.dataset.ls;const o=cur.querySelector('.lstory'),x=document.createElement('div');x.innerHTML=landStory();o.replaceWith(x.firstElementChild);cur.querySelector(`[data-ls="${S.ls}"]`).focus({preventScroll:true});track('story_open',{story:t.landStories.tabs[S.ls][0]})}
  if(b.dataset.replay!=null)tls.forEach(x=>x.restart(true));
- if(b.dataset.rail){const r=cur.querySelector('[data-rail-box]');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}
+ if(b.dataset.rail){const r=b.parentElement.previousElementSibling;r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}
 });
 app.addEventListener('input',e=>{const x=e.target;if(x.id==='pn'){const d=x.value.replace(/\D/g,'');x.value=(d.length>10?d.replace(/^(91|0)(?=\d{10}$)/,''):d).slice(0,10)}if(x.id==='nm')S.name=x.value;if(x.id==='pn')S.phone=x.value;if(x.id==='nt')S.note=x.value;
  if(x.matches('.ba input'))x.parentElement.style.setProperty('--p',x.value+'%')});
