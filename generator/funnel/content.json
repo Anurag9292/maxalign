@@ -116,8 +116,8 @@
     ]
    ],
    "ba": [
-    "stories/crown-1.jpg",
-    "stories/crown-5.jpg",
+    "stories/crown-before.jpg",
+    "stories/crown-after.jpg",
     "Before: gum boil",
     "After: healed, crowned"
    ],
@@ -723,13 +723,10 @@
      "A retainer holds your new smile in place."
     ]
    ],
-   "ba": [
-    "stories/smile-1.jpg",
-    "stories/smile-2.jpg",
-    "Before",
-    "After"
+   "solo": [
+    "stories/aligner-2.jpg",
+    "A clear aligner tray: thin, removable and hard to spot."
    ],
-   "baCap": "Mild crowding of the front teeth, lined up.",
    "reason": "Invisalign",
    "slug": "invisalign",
    "more": "services/invisible-aligners",
@@ -1105,29 +1102,26 @@
    "ch": [
     [
      "Where you start",
-     "stories/smile-1.jpg",
+     "dr-desk.jpg",
      "Slightly crooked, overlapping front teeth make your smile look uneven. Nothing painful, just something you notice every time you see a photo."
     ],
     [
      "The plan",
-     "stories/smile-1.jpg",
+     "chairside.jpg",
      "A scan and a smile plan show how your teeth will move, then a short course of alignment begins."
     ],
     [
      "Month by month",
-     "stories/smile-2.jpg",
+     "stories/aligner-worn.jpg",
      "Small, steady movements every few weeks line up the front teeth."
     ],
     [
      "The finish",
-     "stories/smile-2.jpg",
+     "with-patient.jpg",
      "An even, natural-looking smile line. A thin retainer behind the front teeth keeps it that way."
     ]
    ],
-   "compare": [
-    "stories/smile-1.jpg",
-    "stories/smile-2.jpg"
-   ],
+   "compare": null,
    "labels": [
     "Overlapping",
     "Lined up"
@@ -1154,7 +1148,7 @@
     ],
     [
      "Month by month",
-     "stories/aligner-4.jpg",
+     "stories/aligner-worn.jpg",
      "A new set of clear aligners every 1–2 weeks, each moving your teeth a fraction of a millimetre. You wear them 20–22 hours a day and take them out to eat and brush."
     ],
     [
@@ -1250,28 +1244,28 @@
    "ch": [
     [
      "What they wanted",
-     "stories/crown-1.jpg",
+     "stories/crown-before.jpg",
      "Two old front crowns that were too big, the wrong shade, and had a recurring gum boil above them. They wanted front teeth that looked natural again."
     ],
     [
      "Treatment starts",
-     "stories/crown-2.jpg",
+     "stories/crown-removed.jpg",
      "The old crowns were removed, the gum problem treated, and the gum line evened out so the new teeth would look proportionate."
     ],
     [
      "How it progressed",
-     "stories/crown-4.jpg",
+     "stories/crown-fitting.jpg",
      "New porcelain crowns were made in a natural shade and shape and tried in, adjusted for the bite and the smile line."
     ],
     [
      "The finish",
-     "stories/crown-5.jpg",
+     "stories/crown-after.jpg",
      "Two natural-looking front teeth, healthy gums, and a smile that no longer looks like dental work."
     ]
    ],
    "compare": [
-    "stories/crown-1.jpg",
-    "stories/crown-5.jpg"
+    "stories/crown-before.jpg",
+    "stories/crown-after.jpg"
    ],
    "labels": [
     "Before",
@@ -1287,7 +1281,7 @@
    "ch": [
     [
      "The date is set",
-     "stories/smile-1.jpg",
+     "stories/bride-bangles.jpg",
      "Your engagement is a year away. The outfits are being chosen, the photographer is booked, and you are very particular about the bridal photos. One thing bothers you in every picture: your front teeth overlap."
     ],
     [
@@ -1297,24 +1291,22 @@
     ],
     [
      "Month by month",
-     "stories/aligner-4.jpg",
+     "chairside.jpg",
      "A new tray every week or two, worn about 22 hours a day and taken out to eat. While the family argues over venues and menus, your teeth quietly move into line. Hardly anyone notices."
     ],
     [
      "Smile, please",
-     "stories/smile-2.jpg",
+     "stories/bride-mehendi.jpg",
      "By the engagement, your smile is straighter and even. The photographer says \"smile\", and you do, without thinking about it. A retainer at night keeps it ready for the wedding album."
     ]
    ],
-   "compare": [
-    "stories/smile-1.jpg",
-    "stories/smile-2.jpg"
-   ],
+   "compare": null,
    "labels": [
     "Overlapping",
     "Lined up"
    ],
-   "you": true
+   "you": true,
+   "cover": "stories/bride-ring.jpg"
   }
  }
 }
