@@ -285,5 +285,4 @@ h3{font-size:1.25rem;letter-spacing:-.01em;margin:6px 0 8px}
 .lstory .rail.chap figure{width:auto}
 .lstory .rail.chap img,.lstory .railnav{display:none} /* the slider beside it already shows both photos */
 .lstory .rail.chap figcaption{padding:16px;font-size:.92rem}
-.lstory>.tiny:last-child{margin-top:14px}
 }

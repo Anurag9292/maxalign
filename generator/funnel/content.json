@@ -490,8 +490,7 @@
       "Wedding coming up",
       "A year to the engagement, and one smile to get ready"
      ]
-    ],
-    "note": "Photos and stories are illustrative. Your plan is set at your visit."
+    ]
    }
   },
   "aligners": {
@@ -621,8 +620,7 @@
       "Busy at work",
       "Straight teeth without anyone at work knowing"
      ]
-    ],
-    "note": "Photos and stories are illustrative. Your plan is set at your visit."
+    ]
    }
   },
   "invisalign": {
@@ -949,29 +947,29 @@
   "crowding": {
    "id": "crowding",
    "tag": "Braces",
-   "title": "“I hid my smile because my teeth were so crowded.”",
-   "who": "Adult, severe crowding with high canines",
-   "time": "18–24 months",
+   "title": "Teeth so crowded you hide your smile",
+   "who": "High canines and overlapping teeth",
+   "time": "usually 18–24 months",
    "ch": [
     [
-     "What they wanted",
+     "Where you start",
      "stories/crowding-1.jpg",
-     "Their canines sat high above the other teeth and the front teeth overlapped. Flossing was hard, and they had stopped smiling with their mouth open in photos."
+     "Your canines sit high above the other teeth and the front ones overlap. Flossing is hard, and you've learned to keep your mouth closed in photos."
     ],
     [
-     "Treatment starts",
+     "Braces go on",
      "stories/crowding-1.jpg",
-     "There wasn't room in the jaw for every tooth, so four premolars were removed to make space. Braces went on both arches the same week: tooth-coloured on top, so they were less noticeable at work."
+     "When there isn't room for every tooth, a few may need to come out to make space. Tooth-coloured brackets on top keep things less noticeable at work."
     ],
     [
-     "How it progressed",
+     "Month by month",
      "stories/crowding-2.jpg",
-     "Within months the high canines came down into the arch and the overlaps unravelled into a smooth curve. Visits every 4–6 weeks to change the wires."
+     "The high canines come down into line and the overlaps open into a smooth curve. You visit every 4–6 weeks to change the wires."
     ],
     [
      "The finish",
      "stories/crowding-2.jpg",
-     "The remaining spaces are closed, the bite is fine-tuned, and retainers keep everything in place. The patient now smiles with their teeth in every photo."
+     "The last spaces close, your bite is fine-tuned, and retainers keep everything in place. You can smile with your teeth again."
     ]
    ],
    "compare": [
@@ -979,36 +977,37 @@
     "stories/crowding-2.jpg"
    ],
    "labels": [
-    "Before",
-    "During treatment"
-   ]
+    "Crowded teeth",
+    "With braces"
+   ],
+   "you": true
   },
   "deepbite": {
    "id": "deepbite",
    "tag": "Braces",
-   "title": "“My top teeth covered my bottom teeth completely.”",
-   "who": "Teen, deep bite with tipped-back front teeth",
-   "time": "12–20 months",
+   "title": "Top teeth that cover the bottom ones",
+   "who": "Deep bite with tipped-back front teeth",
+   "time": "usually 12–20 months",
    "ch": [
     [
-     "What they wanted",
+     "Where you start",
      "stories/deepbite-1.jpg",
-     "The two front teeth tipped backwards and the top teeth hid the lower ones when biting. The lower teeth were starting to rub against the gum behind the top teeth."
+     "Your two front teeth tip backwards, and your top teeth hide the lower ones when you bite. The lower teeth can start to rub the gum behind the top ones."
     ],
     [
-     "Treatment starts",
+     "Braces go on",
      "stories/deepbite-1.jpg",
-     "Braces on the upper teeth with a light, flexible wire to start bringing the front teeth forward and level the bite."
+     "Braces go on the upper teeth first, with a light, flexible wire that brings the front teeth forward and levels the bite."
     ],
     [
-     "How it progressed",
+     "The first months",
      "stories/deepbite-2.jpg",
-     "Two months in, the front teeth are already upright and the smile line is even. This is the stage where most patients notice the change themselves."
+     "The front teeth straighten up and the smile line evens out. This is when most people notice the change themselves."
     ],
     [
      "The finish",
      "stories/deepbite-2.jpg",
-     "The lower teeth are aligned too, the bite is opened so the teeth meet evenly, and the patient moves into retainers."
+     "The lower teeth are lined up too, the bite opens so your teeth meet evenly, and you move into retainers."
     ]
    ],
    "compare": [
@@ -1016,36 +1015,37 @@
     "stories/deepbite-2.jpg"
    ],
    "labels": [
-    "Before",
-    "After 2 months"
-   ]
+    "Deep bite",
+    "With braces"
+   ],
+   "you": true
   },
   "openbite": {
    "id": "openbite",
    "tag": "Ceramic braces",
-   "title": "“My front teeth didn't meet, so I couldn't bite into food.”",
-   "who": "Adult, anterior open bite",
-   "time": "12–24 months",
+   "title": "Front teeth that don't meet",
+   "who": "Open bite, ceramic braces",
+   "time": "usually 12–24 months",
    "ch": [
     [
-     "What they wanted",
+     "Where you start",
      "stories/openbite-1.jpg",
-     "When they bit down, the upper and lower front teeth didn't touch. Biting into a sandwich or a dosa meant tearing it with the side teeth."
+     "When you bite down, your upper and lower front teeth don't touch. Eating a sandwich or a dosa means tearing it with your side teeth."
     ],
     [
-     "Treatment starts",
+     "Braces go on",
      "stories/openbite-1.jpg",
-     "A full check of the bite and habits like tongue thrusting, then tooth-coloured ceramic braces, so treatment stayed discreet at work."
+     "First comes a full check of your bite and habits like tongue thrusting. Then tooth-coloured ceramic braces, so treatment stays discreet at work."
     ],
     [
-     "How it progressed",
+     "Month by month",
      "stories/openbite-2.jpg",
-     "The front teeth were brought together vertically, helped by small elastics worn at home between visits."
+     "The front teeth are brought together, helped by small elastics you wear at home between visits."
     ],
     [
      "The finish",
      "stories/openbite-2.jpg",
-     "The front teeth now overlap and meet properly. The patient can bite normally again, and retainers hold the new bite."
+     "Your front teeth overlap and meet properly, so you can bite normally. Retainers hold the new bite."
     ]
    ],
    "compare": [
@@ -1053,36 +1053,37 @@
     "stories/openbite-2.jpg"
    ],
    "labels": [
-    "Before",
+    "Open bite",
     "With braces"
-   ]
+   ],
+   "you": true
   },
   "child": {
    "id": "child",
    "tag": "Early treatment",
-   "title": "“We noticed gaps and that her bite looked off.”",
-   "who": "Child, spacing and anterior crossbite",
-   "time": "4–9 months",
+   "title": "Gaps, and a bite that looks off",
+   "who": "Children with gaps and a crossbite",
+   "time": "usually 4–9 months",
    "ch": [
     [
-     "What the parents wanted",
+     "What you notice",
      "stories/crossbite-1.jpg",
-     "Gaps between the front teeth, and the upper teeth were not sitting in front of the lower ones. Left alone, this can wear teeth and affect how the jaw grows."
+     "Gaps between your child's front teeth, and upper teeth that don't sit in front of the lower ones. Left alone, this can wear the teeth and affect how the jaw grows."
     ],
     [
-     "Treatment starts",
+     "A small brace goes on",
      "stories/crossbite-1.jpg",
-     "A short, simple “2x4” brace: brackets on the four upper front teeth and the first molars, fitted at around age 8."
+     "A short, simple brace on the four upper front teeth and the first molars, often at around age 8."
     ],
     [
-     "How it progressed",
+     "Month by month",
      "stories/crossbite-2.jpg",
-     "A spring wire moved the upper teeth forward and closed the gaps. Visits were quick, and most children forget the brace is there within a week."
+     "A spring wire moves the upper teeth forward and closes the gaps. Visits are quick, and most children soon forget the brace is there."
     ],
     [
      "The finish",
      "stories/crossbite-2.jpg",
-     "The gaps are closed and the upper teeth sit in front of the lower ones. Done in months, not years, with check-ups as the adult teeth come in."
+     "The gaps are closed and the upper teeth sit in front of the lower ones. It takes months, not years, with check-ups as the adult teeth come in."
     ]
    ],
    "compare": [
@@ -1090,31 +1091,32 @@
     "stories/crossbite-2.jpg"
    ],
    "labels": [
-    "Before",
-    "After"
-   ]
+    "Gaps and crossbite",
+    "Gaps closed"
+   ],
+   "you": true
   },
   "smile": {
    "id": "smile",
    "tag": "Alignment",
-   "title": "“I wanted my smile to look even in photos.”",
-   "who": "Adult, mild crowding of the front teeth",
-   "time": "6–12 months",
+   "title": "A smile that looks even in photos",
+   "who": "Slightly crooked front teeth",
+   "time": "usually 6–12 months",
    "ch": [
     [
-     "What they wanted",
+     "Where you start",
      "stories/smile-1.jpg",
-     "Slightly crooked, overlapping front teeth that made the smile look uneven. Nothing painful, just something they noticed every time they saw a photo."
+     "Slightly crooked, overlapping front teeth make your smile look uneven. Nothing painful, just something you notice every time you see a photo."
     ],
     [
-     "Treatment starts",
+     "The plan",
      "stories/smile-1.jpg",
-     "A scan and a smile plan showing how the teeth would move, then a short course of alignment."
+     "A scan and a smile plan show how your teeth will move, then a short course of alignment begins."
     ],
     [
-     "How it progressed",
+     "Month by month",
      "stories/smile-2.jpg",
-     "Small, steady movements every few weeks lined up the front teeth."
+     "Small, steady movements every few weeks line up the front teeth."
     ],
     [
      "The finish",
@@ -1127,44 +1129,46 @@
     "stories/smile-2.jpg"
    ],
    "labels": [
-    "Before",
-    "After"
-   ]
+    "Overlapping",
+    "Lined up"
+   ],
+   "you": true
   },
   "aligners": {
    "id": "aligners",
    "tag": "Invisalign & clear aligners",
-   "title": "“I wanted straight teeth without anyone at work knowing.”",
-   "who": "Working professional, clear aligners",
-   "time": "6–18 months",
+   "title": "Straight teeth without anyone at work knowing",
+   "who": "Working professionals, clear aligners",
+   "time": "usually 6–18 months",
    "last": "chairside",
    "ch": [
     [
-     "What they wanted",
+     "What you want",
      "stories/aligner-2.jpg",
-     "Straighter teeth, but no metal. Meetings and client calls every day, so the treatment had to be close to invisible."
+     "Straighter teeth, but no metal. You have meetings and client calls every day, so treatment has to be close to invisible."
     ],
     [
-     "Treatment starts",
+     "The plan",
      "chairside.jpg",
-     "A 3D scan maps every tooth, and the orthodontist walks through the plan on screen, showing how each tooth will move. Tiny tooth-coloured attachments are added so the aligners can grip."
+     "A 3D scan maps every tooth, and the orthodontist walks you through the plan on screen, showing how each tooth will move. Tiny tooth-coloured attachments help the aligners grip."
     ],
     [
-     "How it progressed",
+     "Month by month",
      "stories/aligner-4.jpg",
-     "A new set of clear aligners every 1–2 weeks, each moving the teeth a fraction of a millimetre. Worn 20–22 hours a day; out to eat and brush. Colleagues never noticed."
+     "A new set of clear aligners every 1–2 weeks, each moving your teeth a fraction of a millimetre. You wear them 20–22 hours a day and take them out to eat and brush."
     ],
     [
      "The finish",
      "with-patient.jpg",
-     "The last aligner is done. The patient takes home a retainer kit to wear at night, so the result stays put."
+     "Your last aligner is done. You take home a retainer to wear at night, so the result stays put."
     ]
    ],
    "compare": null,
    "labels": [
     "Planning",
     "Wearing aligners"
-   ]
+   ],
+   "you": true
   },
   "rct": {
    "id": "rct",
@@ -1279,27 +1283,27 @@
    "tag": "Clear aligners",
    "title": "A year to the engagement, and one smile to get ready",
    "who": "Bride-to-be, clear aligners",
-   "time": "About 12 months",
+   "time": "often about 12 months",
    "ch": [
     [
      "The date is set",
      "stories/smile-1.jpg",
-     "The engagement was a year away. The outfits were being chosen, the photographer was booked, and she was very particular about the bridal photos. Only one thing bothered her in every picture: her front teeth overlapped."
+     "Your engagement is a year away. The outfits are being chosen, the photographer is booked, and you are very particular about the bridal photos. One thing bothers you in every picture: your front teeth overlap."
     ],
     [
      "No metal in the photos",
      "stories/aligner-2.jpg",
-     "Braces would show at every function and in every selfie. So she went with clear aligners: thin, see-through trays, with every step planned before the first one went in."
+     "Braces would show at every function and in every selfie. So you go with clear aligners: thin, see-through trays, with every step planned before the first one goes in."
     ],
     [
      "Month by month",
      "stories/aligner-4.jpg",
-     "A new tray every week or two, worn about 22 hours a day and taken out to eat. While the family argued over venues and menus, her teeth quietly moved into line. Hardly anyone noticed."
+     "A new tray every week or two, worn about 22 hours a day and taken out to eat. While the family argues over venues and menus, your teeth quietly move into line. Hardly anyone notices."
     ],
     [
      "Smile, please",
      "stories/smile-2.jpg",
-     "By the engagement, her smile was straighter and even. When the photographer said \"smile\", she did, without thinking about it. A retainer at night keeps it ready for the wedding album."
+     "By the engagement, your smile is straighter and even. The photographer says \"smile\", and you do, without thinking about it. A retainer at night keeps it ready for the wedding album."
     ]
    ],
    "compare": [
@@ -1307,9 +1311,10 @@
     "stories/smile-2.jpg"
    ],
    "labels": [
-    "Before",
-    "After"
-   ]
+    "Overlapping",
+    "Lined up"
+   ],
+   "you": true
   }
  }
 }

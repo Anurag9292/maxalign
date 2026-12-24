@@ -64,11 +64,10 @@ const storyFor=()=>{const ids=t.stories||[];const id=ids[S.a1??0]||ids[0];return
 const storyBlock=()=>{const st=storyFor();
  if(!st){if(t.ba)return `<h3>A case from the clinic</h3>${ba(t.ba,t.ba.slice(2),t.baR)}<p class="tiny" style="margin-top:8px">${esc(t.baCap)}</p>`;
   if(t.solo)return `<h3>At the clinic</h3><div class="solo"><img src="${IMG+t.solo[0]}" alt="" loading="lazy"></div><p class="tiny" style="margin-top:8px">${esc(t.solo[1])}</p>`;return ''}
- return `<h3>A patient like you</h3><div class="story"><p class="sq">${esc(st.title)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
+ return `<h3>${st.you?'How it usually goes':'A patient like you'}</h3><div class="story"><p class="sq">${esc(st.title)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
  <div class="rail chap" data-rail-box tabindex="0" aria-label="Their story, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
- <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through their story</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
- ${st.compare?ba(st.compare,st.labels,st.ratio):''}
- <p class="tiny" style="margin-top:8px">${esc((t.landStories||{}).note||'A treatment journey from our clinic. Every mouth is different; your plan is set at your visit.')}</p></div>`};
+ <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
+ ${st.compare?ba(st.compare,st.labels,st.ratio):''}</div>`};
 /* stories on the landing page, one tab per problem; only for treatments with "landStories" */
 const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.tabs[S.ls],st=F.stories[id];
  return `<section class="lstory" aria-label="${esc(L.h)}"><h2>${esc(L.h)}</h2><p class="lsub">${esc(L.sub)}</p>
@@ -76,8 +75,7 @@ const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.ta
  <p class="sq">${esc(head)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
  ${st.compare?ba(st.compare,st.labels,'2/1'):`<div class="solo"><img src="${IMG+st.ch[0][1]}" alt="" loading="lazy"></div>`}
  <div class="rail chap" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
- <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
- <p class="tiny">${esc(L.note)}</p></section>`};
+ <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div></section>`};
 const optBtn=(o,k,cur,key)=>`<button class="opt${o[3]&&o[3].urgent?' urgent':''}" data-${key}="${k}" aria-pressed="${cur===k}"><span class="ic">${ic(o[2])}</span><span><b>${esc(o[0])}</b><small>${esc(o[1])}</small></span><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
 
 const V={
