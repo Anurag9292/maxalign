@@ -29,7 +29,7 @@
    "for": "Braces",
    "gist": "Ten months into braces and very happy with the results so far. Had every question and doubt cleared along the way.",
    "text": "",
-   "photo": "",
+   "photo": "reviews/pran.jpg",
    "id": "ChdDSUhNMG9nS0VJQ0FnSUNsenB2dW9BRRAB"
   },
   "subrah": {
@@ -45,7 +45,7 @@
    "for": "Braces",
    "gist": "Had lost hope after an earlier experience with braces. Six months on, was delighted with the result.",
    "text": "",
-   "photo": "",
+   "photo": "reviews/reshma.jpg",
    "id": "ChZDSUhNMG9nS0VJQ0FnSUQ1OTZMN0pBEAE"
   },
   "sushma": {
@@ -53,7 +53,7 @@
    "for": "Braces, completed",
    "gist": "Finished the whole journey here, from the first consultation to braces off, and saw steady progress all through.",
    "text": "",
-   "photo": "",
+   "photo": "reviews/sushma.jpg",
    "id": "ChZDSUhNMG9nS0VJQ0FnSUNwOHVqREpBEAE"
   },
   "harish": {
@@ -61,7 +61,7 @@
    "for": "Daughter's orthodontic treatment",
    "gist": "Saw their daughter's teeth line up well in two months. She now feels confident at school.",
    "text": "",
-   "photo": "",
+   "photo": "reviews/harish.jpg",
    "id": "ChdDSUhNMG9nS0VJQ0FnSUNabk1pem13RRAB"
   },
   "asraf": {
@@ -77,7 +77,7 @@
    "for": "Invisalign",
    "gist": "Had every question answered with patience, liked the treatment plan, and found the price lower than at other clinics.",
    "text": "",
-   "photo": "",
+   "photo": "reviews/dhruba.jpg",
    "id": "Ci9DQUlRQUNvZENodHljRjlvT21wSVoxWTVVSFV4Wkd0NGFrWmZUR0puUlVaVVFYYxAB"
   },
   "praveen": {
@@ -85,7 +85,7 @@
    "for": "Clear aligners",
    "gist": "Got aligners here, felt the case was handled very well, and is happy with the results.",
    "text": "",
-   "photo": "",
+   "photo": "reviews/praveen.jpg",
    "id": "Ci9DQUlRQUNvZENodHljRjlvT21OaU5raFBURmhSZVhsaWRUTjBUelZDWXpoaVdYYxAB"
   }
  },
@@ -559,14 +559,7 @@
      ]
     ]
    },
-   "reviews": [
-    "subrah",
-    "reshma",
-    "pran",
-    "harish",
-    "sushma",
-    "asraf"
-   ]
+   "reviews": ["reshma", "pran", "harish", "sushma", "subrah", "asraf"]
   },
   "aligners": {
    "who": "Wants straighter teeth on a budget, without metal braces.",
