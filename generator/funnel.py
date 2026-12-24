@@ -42,7 +42,8 @@ def build(out):
     # assets are cached for a week, so the links change whenever the files do
     v = hashlib.md5(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('funnel.css', 'funnel.js'))).hexdigest()[:8]
     for key, t in c['treatments'].items():
-        stories = {i: c['stories'][i] for i in t.get('stories', []) if i in c['stories']}
+        used = t.get('stories', []) + [tab[0] for tab in t.get('landStories', {}).get('tabs', [])]
+        stories = {i: c['stories'][i] for i in used if i in c['stories']}
         scene = scenes.S.get(t['scene'], '')
         data = {'t': t, 'stories': stories, 'clinic': c['clinic_photos'], 'scene': scene, 'img': '/assets/img/'}
         # keep "</script>" out of the inline JSON

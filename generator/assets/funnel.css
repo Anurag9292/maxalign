@@ -218,7 +218,9 @@ h3{font-size:1.25rem;letter-spacing:-.01em;margin:6px 0 8px}
 .ltabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
 .ltabs button{border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);min-height:44px;padding:6px 12px;font-size:.92rem;color:var(--ink);cursor:pointer}
 .ltabs button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
-.lstory .ba{margin-bottom:14px}
+.ltabs button:last-child:nth-child(odd){grid-column:1/-1}
+.lstory .ba,.lstory .solo{margin-bottom:14px}
+.lstory .solo{aspect-ratio:2/1}
 .lstory .rail.chap img{aspect-ratio:2/1}
 
 /* laptop layout */
@@ -273,11 +275,12 @@ h3{font-size:1.25rem;letter-spacing:-.01em;margin:6px 0 8px}
 .lstory>*{grid-column:1/-1}
 .lstory h2{font-size:2.6rem;margin-bottom:8px}
 .lstory .lsub{font-size:1.1rem;margin-bottom:20px}
-.ltabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:26px}
+.ltabs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:26px}
+.ltabs button:last-child:nth-child(odd){grid-column:auto}
 .ltabs button{min-height:50px;font-size:1rem}
 .ltabs button:not([aria-pressed=true]):hover{background:var(--accent-soft)}
 .lstory .sq{font-size:1.6rem}
-.lstory .ba{grid-column:1;align-self:start;margin:6px 0 0}
+.lstory .ba,.lstory .solo{grid-column:1;align-self:start;margin:6px 0 0}
 .lstory .rail.chap{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0;margin:6px 0 0}
 .lstory .rail.chap figure{width:auto}
 .lstory .rail.chap img,.lstory .railnav{display:none} /* the slider beside it already shows both photos */

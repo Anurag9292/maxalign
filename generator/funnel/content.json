@@ -463,7 +463,7 @@
    ],
    "landStories": {
     "h": "Which one looks like yours?",
-    "sub": "Pick a problem and see how braces fix it, step by step.",
+    "sub": "Pick one and see how treatment goes, step by step.",
     "tabs": [
      [
       "crowding",
@@ -484,9 +484,14 @@
       "openbite",
       "Open bite",
       "Front teeth that don't meet"
+     ],
+     [
+      "wedding",
+      "Wedding coming up",
+      "A year to the engagement, and one smile to get ready"
      ]
     ],
-    "note": "Example treatment journeys with sample photos, not our own patients. Every mouth is different; your plan is set at your visit."
+    "note": "Photos and stories are illustrative. Your plan is set at your visit."
    }
   },
   "aligners": {
@@ -601,7 +606,24 @@
     "smile",
     "smile",
     "smile"
-   ]
+   ],
+   "landStories": {
+    "h": "Which one sounds like you?",
+    "sub": "Pick one and see how clear aligners fit into real life.",
+    "tabs": [
+     [
+      "wedding",
+      "Wedding coming up",
+      "A year to the engagement, and one smile to get ready"
+     ],
+     [
+      "aligners",
+      "Busy at work",
+      "Straight teeth without anyone at work knowing"
+     ]
+    ],
+    "note": "Photos and stories are illustrative. Your plan is set at your visit."
+   }
   },
   "invisalign": {
    "who": "A working professional who wants straight teeth without anyone at work noticing.",
@@ -1246,6 +1268,43 @@
    "compare": [
     "stories/crown-1.jpg",
     "stories/crown-5.jpg"
+   ],
+   "labels": [
+    "Before",
+    "After"
+   ]
+  },
+  "wedding": {
+   "id": "wedding",
+   "tag": "Clear aligners",
+   "title": "A year to the engagement, and one smile to get ready",
+   "who": "Bride-to-be, clear aligners",
+   "time": "About 12 months",
+   "ch": [
+    [
+     "The date is set",
+     "stories/smile-1.jpg",
+     "The engagement was a year away. The outfits were being chosen, the photographer was booked, and she was very particular about the bridal photos. Only one thing bothered her in every picture: her front teeth overlapped."
+    ],
+    [
+     "No metal in the photos",
+     "stories/aligner-2.jpg",
+     "Braces would show at every function and in every selfie. So she went with clear aligners: thin, see-through trays, with every step planned before the first one went in."
+    ],
+    [
+     "Month by month",
+     "stories/aligner-4.jpg",
+     "A new tray every week or two, worn about 22 hours a day and taken out to eat. While the family argued over venues and menus, her teeth quietly moved into line. Hardly anyone noticed."
+    ],
+    [
+     "Smile, please",
+     "stories/smile-2.jpg",
+     "By the engagement, her smile was straighter and even. When the photographer said \"smile\", she did, without thinking about it. A retainer at night keeps it ready for the wedding album."
+    ]
+   ],
+   "compare": [
+    "stories/smile-1.jpg",
+    "stories/smile-2.jpg"
    ],
    "labels": [
     "Before",
