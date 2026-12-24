@@ -73,8 +73,8 @@ const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.ta
  return `<section class="lstory" aria-label="${esc(L.h)}"><h2>${esc(L.h)}</h2><p class="lsub">${esc(L.sub)}</p>
  <div class="ltabs" role="group" aria-label="Choose a problem">${L.tabs.map((x,k)=>`<button type="button" data-ls="${k}" aria-pressed="${S.ls===k}">${esc(x[1])}</button>`).join('')}</div>
  <p class="sq">${esc(head)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
- ${st.compare?ba(st.compare,st.labels,'2/1'):`<div class="solo"><img src="${IMG+st.ch[0][1]}" alt="" loading="lazy"></div>`}
- <div class="rail chap" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
+ ${st.compare?ba(st.compare,st.labels,'2/1'):`<div class="solo${st.cover?' cover':''}"><img src="${IMG+(st.cover||st.ch[0][1])}" alt="" loading="lazy"></div>`}
+ <div class="rail chap${st.cover?' pics':''}" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
  <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div></section>`};
 const optBtn=(o,k,cur,key)=>`<button class="opt${o[3]&&o[3].urgent?' urgent':''}" data-${key}="${k}" aria-pressed="${cur===k}"><span class="ic">${ic(o[2])}</span><span><b>${esc(o[0])}</b><small>${esc(o[1])}</small></span><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
 

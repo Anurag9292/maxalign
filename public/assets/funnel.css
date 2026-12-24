@@ -284,5 +284,7 @@ h3{font-size:1.25rem;letter-spacing:-.01em;margin:6px 0 8px}
 .lstory .rail.chap{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0;margin:6px 0 0}
 .lstory .rail.chap figure{width:auto}
 .lstory .rail.chap img,.lstory .railnav{display:none} /* the slider beside it already shows both photos */
+.lstory .cover{position:relative;aspect-ratio:auto;align-self:stretch}.lstory .cover img{position:absolute;inset:0}
+.lstory .rail.pics img{display:block} /* a story with its own cover photo has a different photo in every step */
 .lstory .rail.chap figcaption{padding:16px;font-size:.92rem}
 }
