@@ -31,7 +31,7 @@ const F=window.FUNNEL,t=F.t,IMG=F.img;
 const WA_NUM='919321533345',PHONE='093215 33345',TEL='tel:+919321533345',WA='https://wa.me/'+WA_NUM,MAPS='https://maps.google.com/maps?cid=14929642138053355949';
 const ADDR='Anjanadri Krest, 1st floor, Munnekollal Main Road, Marathahalli, Bengaluru 560037';
 const STEPS=['land','q1','q2','plan','trust','time','details','done'];
-const S={i:0,a1:null,a2:null,day:0,slot:null,name:'',phone:'',note:''};
+const S={i:0,ls:0,a1:null,a2:null,day:0,slot:null,name:'',phone:'',note:''};
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const g=window.gsap&&!reduce?window.gsap:null;
@@ -68,12 +68,21 @@ const storyBlock=()=>{const st=storyFor();
  <div class="rail chap" data-rail-box tabindex="0" aria-label="Their story, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
  <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through their story</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
  ${st.compare?ba(st.compare,st.labels,st.ratio):''}
- <p class="tiny" style="margin-top:8px">A treatment journey from our clinic. Every mouth is different; your plan is set at your visit.</p></div>`};
+ <p class="tiny" style="margin-top:8px">${esc((t.landStories||{}).note||'A treatment journey from our clinic. Every mouth is different; your plan is set at your visit.')}</p></div>`};
+/* stories on the landing page, one tab per problem; only for treatments with "landStories" */
+const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.tabs[S.ls],st=F.stories[id];
+ return `<section class="lstory" aria-label="${esc(L.h)}"><h2>${esc(L.h)}</h2><p class="lsub">${esc(L.sub)}</p>
+ <div class="ltabs" role="group" aria-label="Choose a problem">${L.tabs.map((x,k)=>`<button type="button" data-ls="${k}" aria-pressed="${S.ls===k}">${esc(x[1])}</button>`).join('')}</div>
+ <p class="sq">${esc(head)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
+ ${ba(st.compare,st.labels,'2/1')}
+ <div class="rail chap" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
+ <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
+ <p class="tiny">${esc(L.note)}</p></section>`};
 const optBtn=(o,k,cur,key)=>`<button class="opt${o[3]&&o[3].urgent?' urgent':''}" data-${key}="${k}" aria-pressed="${cur===k}"><span class="ic">${ic(o[2])}</span><span><b>${esc(o[0])}</b><small>${esc(o[1])}</small></span><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
 
 const V={
  land:()=>{const open=isOpen();return `${hdr(false)}<div class="hero"><img src="${IMG+t.hero}" alt="Dr. Ayushi Verma at MaxAlign Dental, Marathahalli" fetchpriority="high"><div class="chips"><span class="hpill"><span class="st">★★★★★</span>4.9 · 159 Google reviews</span><span class="hpill"><span class="dot${open?'':' shut'}"></span>${open?'Open now till 8:30 PM':'Opens 10 AM'}</span></div><h1>${esc(t.h1)}</h1></div>
-  <div class="pad grow"><p class="lead" style="margin-top:14px">${esc(t.lead)}</p><div class="facts">${t.facts.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${sceneBox(t.sceneCap)}
+  <div class="pad grow"><p class="lead" style="margin-top:14px">${esc(t.lead)}</p><div class="facts">${t.facts.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${landStory()}${sceneBox(t.sceneCap)}
   <p class="more"><a href="/${t.more}">Read more about this treatment</a></p></div>
   ${dock(`<button class="btn" data-go="next">Find my treatment · 30 sec ${ic('arrow')}</button>`,`<div class="row2"><a class="btn ghost" href="${TEL}" data-where="funnel-land">${phIcon} Call</a><button class="btn ghost" data-go="time">Skip to booking</button></div>`)}`},
  q1:()=>`${hdr()}${prog(1,'About you')}<div class="pad grow"><h2 class="qh">${esc(t.q1.h)}</h2><p class="qs">Tap one. It helps Dr. Ayushi prepare for your visit.</p><div class="opts">${t.q1.o.map((o,k)=>optBtn(o,k,S.a1,'a1')).join('')}</div></div>`,
@@ -165,6 +174,7 @@ app.addEventListener('click',e=>{
  if(b.dataset.a2!=null){S.a2=+b.dataset.a2;S.slot=null;S.day=0;track('quiz_answer',{urgent:urgent()});pick(b,'a2')}
  if(b.dataset.day!=null){S.day=+b.dataset.day;S.slot=null;const y=scrollY;history.replaceState({i:S.i,s:{...S}},'');render(0);scrollTo(0,y)}
  if(b.dataset.slot!=null){S.slot=+b.dataset.slot;cur.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed',s===b));const nb=cur.querySelector('.dock .btn');nb.disabled=false;nb.textContent=contLabel()}
+ if(b.dataset.ls!=null){S.ls=+b.dataset.ls;const o=cur.querySelector('.lstory'),x=document.createElement('div');x.innerHTML=landStory();o.replaceWith(x.firstElementChild);cur.querySelector(`[data-ls="${S.ls}"]`).focus({preventScroll:true});track('story_open',{story:t.landStories.tabs[S.ls][0]})}
  if(b.dataset.replay!=null)tls.forEach(x=>x.restart(true));
  if(b.dataset.rail){const r=cur.querySelector('[data-rail-box]');r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}
 });

@@ -460,7 +460,34 @@
     "child",
     "deepbite",
     "openbite"
-   ]
+   ],
+   "landStories": {
+    "h": "Which one looks like yours?",
+    "sub": "Pick a problem and see how braces fix it, step by step.",
+    "tabs": [
+     [
+      "crowding",
+      "Crowded teeth",
+      "Teeth so crowded you hide your smile"
+     ],
+     [
+      "child",
+      "My child's bite",
+      "Gaps, and a bite that looks off"
+     ],
+     [
+      "deepbite",
+      "Deep bite",
+      "Top teeth that cover the bottom ones"
+     ],
+     [
+      "openbite",
+      "Open bite",
+      "Front teeth that don't meet"
+     ]
+    ],
+    "note": "Example treatment journeys with sample photos, not our own patients. Every mouth is different; your plan is set at your visit."
+   }
   },
   "aligners": {
    "who": "Wants straighter teeth on a budget, without metal braces.",
