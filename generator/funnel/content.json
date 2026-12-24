@@ -25,7 +25,7 @@
  "_how_reviews_work": "Real Google reviews. 'gist' is our short third-person summary, shown without quote marks. When the patient's exact words are available put them in 'text' and the card shows them as a quote. 'photo' is optional and needs the patient's OK. A treatment's 'reviews' lists ids in order.",
  "reviews": {
   "pran": {
-   "name": "Pran N gowda",
+   "name": "Pran N. Gowda",
    "for": "Braces",
    "gist": "Ten months into braces and very happy with the results so far. Had every question and doubt cleared along the way.",
    "text": "",
@@ -34,14 +34,14 @@
   },
   "subrah": {
    "name": "Subrahmanyam Kanchumarti",
-   "for": "Son's braces",
+   "for": "Son’s braces",
    "gist": "Was told to expect 10 to 11 months for their son, and saw a big improvement by month seven.",
    "text": "",
    "photo": "",
    "id": "ChdDSUhNMG9nS0VJQ0FnSUNqdWF6RnVnRRAB"
   },
   "reshma": {
-   "name": "reshma singh",
+   "name": "Reshma Singh",
    "for": "Braces",
    "gist": "Had lost hope after an earlier experience with braces. Six months on, was delighted with the result.",
    "text": "",
@@ -50,7 +50,7 @@
   },
   "sushma": {
    "name": "Sushma Kalshetty",
-   "for": "Braces, completed",
+   "for": "Braces (Completed)",
    "gist": "Finished the whole journey here, from the first consultation to braces off, and saw steady progress all through.",
    "text": "",
    "photo": "reviews/sushma.jpg",
@@ -58,14 +58,14 @@
   },
   "harish": {
    "name": "Harish Mohanty",
-   "for": "Daughter's orthodontic treatment",
+   "for": "Daughter’s orthodontic treatment",
    "gist": "Saw their daughter's teeth line up well in two months. She now feels confident at school.",
    "text": "",
    "photo": "reviews/harish.jpg",
    "id": "ChdDSUhNMG9nS0VJQ0FnSUNabk1pem13RRAB"
   },
   "asraf": {
-   "name": "Asraf Sk",
+   "name": "Asraf SK",
    "for": "Braces",
    "gist": "Was shown a scan of the expected result. Found the clinic clean and the appointments well managed.",
    "text": "",
@@ -417,64 +417,63 @@
    "q": "braces near me",
    "scene": "braces",
    "hero": "work-1.jpg",
-   "title": "Braces from an MDS orthodontist in Marathahalli",
-   "h1": "Fixing smiles for over 5 years in Marathahalli",
-   "lead": "The doctor will examine your teeth and bite and suggest a plan tailored to your aesthetic needs. A good smile goes a long way.",
+   "h1": "Building confident smiles in Marathahalli for 5+ years",
+   "lead": "Dr. Ayushi examines your teeth and bite to create a personalized treatment plan that balances both function and aesthetics.",
    "facts": [
     [
      "Certified Invisalign provider",
-     "Pioneers of invisible braces"
+     "Clear, removable aligners"
     ],
     [
-     "Metal, ceramic, self-ligating",
-     "And invisible braces"
+     "All braces options",
+     "Metal, ceramic & self-ligating"
     ],
     [
-     "Kids & adults",
-     "From age 7 up"
+     "Kids, teens & adults",
+     "Tailored care from age 7+"
     ]
    ],
-   "sceneCap": "Brackets and a wire guide the teeth into line.",
+   "sceneCap": "Brackets and a gentle wire gradually guide your teeth into alignment.",
    "q1": {
-    "h": "Who are the braces for?",
+    "h": "Who is this treatment for?",
     "o": [
      [
-      "For me",
+      "For myself",
       "Adult or working professional",
       "tooth"
      ],
      [
       "For my child",
-      "Age 7 to 17",
+      "Ages 7 to 12",
       "child"
      ],
      [
       "For my teenager",
-      "Teen with crowding or gaps",
+      "Ages 13 to 17 · Crowding or gaps",
       "child"
      ],
      [
       "Just exploring",
-      "Comparing options",
+      "Comparing treatment options",
       "help"
      ]
     ]
    },
    "q2": {
-    "h": "What matters most to you?",
+    "h": "What’s your top priority?",
     "o": [
      [
-      "Lowest cost",
+      "Most budget-friendly",
       "Metal braces",
       "rupee"
      ],
      [
-      "Less visible",
-      "Tooth-coloured ceramic",
+      "Less noticeable",
+      "Tooth-coloured ceramic braces",
       "eye"
      ],
      [
-      "Not visible at all",
+      "Virtually invisible",
       "Clear aligners instead",
       "spark",
       {
@@ -483,33 +482,33 @@
      ],
      [
       "Not sure yet",
-      "Help me choose",
+      "Help me decide",
       "help"
      ]
     ]
    },
-   "plan": "Metal or ceramic braces",
+   "plan": "Metal or Ceramic Braces",
    "alt": {
-    "aligners": "Clear aligners, or ceramic braces"
+    "aligners": "Clear Aligners or Ceramic Braces"
    },
-   "time": "12 to 24 months",
-   "visits": "Adjustments every 4 to 6 weeks",
+   "time": "12–24 months",
+   "visits": "Quick adjustments every 4–6 weeks",
    "steps": [
     [
-     "Check-up and records",
-     "Photos, X-ray and a look at your bite."
+     "Consultation & records",
+     "Full bite exam, photos, and X-rays."
     ],
     [
-     "Your plan",
-     "Options, timeline and full cost explained before you decide."
+     "Personalized plan",
+     "Options, timeline, and transparent cost—before you commit."
     ],
     [
-     "Braces on",
-     "Fitted in one visit, adjusted every 4 to 6 weeks."
+     "Braces fitted",
+     "Placed in a single visit, with gentle adjustments every 4–6 weeks."
     ],
     [
      "Retainers",
-     "Keep the result for good."
+     "Lock in your new smile for good."
     ]
    ],
    "ba": [
@@ -519,7 +518,7 @@
     "During treatment"
    ],
    "baCap": "Severe crowding with high canines.",
-   "reason": "Braces",
+   "reason": "Braces Treatment",
    "slug": "braces",
    "more": "services/orthodontic-treatment",
    "stories": [
@@ -529,37 +528,50 @@
     "openbite"
    ],
    "landStories": {
-    "h": "Which one looks like yours?",
-    "sub": "Pick one and see how treatment goes, step by step.",
+    "h": "Does your smile look like one of these?",
+    "sub": "Tap a story to see how treatment works, step by step.",
     "tabs": [
      [
       "crowding",
       "Crowded teeth",
-      "Teeth so crowded you hide your smile"
+      "Teeth so crowded you hold back your smile"
      ],
      [
       "child",
-      "My child's bite",
-      "Gaps, and a bite that looks off"
+      "My child’s bite",
+      "Gaps and a bite that doesn’t line up"
      ],
      [
       "deepbite",
       "Deep bite",
-      "Top teeth that cover the bottom ones"
+      "Top teeth that hide the bottom ones"
      ],
      [
       "openbite",
       "Open bite",
-      "Front teeth that don't meet"
+      "Front teeth that don’t touch when you bite"
      ],
      [
       "wedding",
-      "Wedding coming up",
-      "A year to the engagement, and one smile to get ready"
+      "Wedding smile",
+      "A year to the engagement—and one smile to get ready"
      ]
     ]
    },
-   "reviews": ["reshma", "pran", "harish", "sushma", "subrah", "asraf"]
+   "reviews": [
+    "reshma",
+    "pran",
+    "harish",
+    "sushma",
+    "subrah",
+    "asraf"
+   ],
+   "pageTitle": "Braces Treatment in Marathahalli by MDS Orthodontist | MaxAlign Dental",
+   "reviewText": {
+    "h": "What our patients say on Google",
+    "by": " · Based on ",
+    "link": "Read full review on Google →"
+   }
   },
   "aligners": {
    "who": "Wants straighter teeth on a budget, without metal braces.",
@@ -681,7 +693,7 @@
      [
       "wedding",
       "Wedding coming up",
-      "A year to the engagement, and one smile to get ready"
+      "A year to the engagement—and one smile to get ready"
      ],
      [
       "aligners",
@@ -1022,29 +1034,29 @@
   "crowding": {
    "id": "crowding",
    "tag": "Braces",
-   "title": "Teeth so crowded you hide your smile",
-   "who": "High canines and overlapping teeth",
-   "time": "usually 18–24 months",
+   "title": "Teeth so crowded you hold back your smile",
+   "who": "High canines & overlapping teeth",
+   "time": "Typically 18–24 months",
    "ch": [
     [
      "Where you start",
      "stories/crowding-1.jpg",
-     "Your canines sit high above the other teeth and the front ones overlap. Flossing is hard, and you've learned to keep your mouth closed in photos."
+     "Your canines sit high above the other teeth and the front ones overlap. Even brushing feels like a chore, and you instinctively keep your mouth closed in photos."
     ],
     [
      "Braces go on",
      "stories/crowding-1.jpg",
-     "When there isn't room for every tooth, a few may need to come out to make space. Tooth-coloured brackets on top keep things less noticeable at work."
+     "If there isn’t enough space, selective teeth may be removed to make room—only when necessary. Tooth-coloured brackets on top keep treatment discreet at work."
     ],
     [
      "Month by month",
      "stories/crowding-2.jpg",
-     "The high canines come down into line and the overlaps open into a smooth curve. You visit every 4–6 weeks to change the wires."
+     "High canines gently move down into place and overlapping teeth align into a smooth arch. Quick 4–6 week visits keep everything on track."
     ],
     [
      "The finish",
      "stories/crowding-2.jpg",
-     "The last spaces close, your bite is fine-tuned, and retainers keep everything in place. You can smile with your teeth again."
+     "The final gaps close, your bite is fine-tuned, and retainers lock in your results—so you can finally smile freely in every photo."
     ]
    ],
    "compare": [
@@ -1052,37 +1064,37 @@
     "stories/crowding-2.jpg"
    ],
    "labels": [
-    "Crowded teeth",
-    "With braces"
+    "Before: Crowded teeth",
+    "During: With braces"
    ],
    "you": true
   },
   "deepbite": {
    "id": "deepbite",
    "tag": "Braces",
-   "title": "Top teeth that cover the bottom ones",
-   "who": "Deep bite with tipped-back front teeth",
-   "time": "usually 12–20 months",
+   "title": "Top teeth that hide the bottom ones",
+   "who": "Deep bite with inward-tilted front teeth",
+   "time": "Typically 12–20 months",
    "ch": [
     [
      "Where you start",
      "stories/deepbite-1.jpg",
-     "Your two front teeth tip backwards, and your top teeth hide the lower ones when you bite. The lower teeth can start to rub the gum behind the top ones."
+     "Your upper front teeth tilt inward, covering your lower teeth when you bite down. Over time, the lower teeth can press against the gums behind the top ones."
     ],
     [
      "Braces go on",
      "stories/deepbite-1.jpg",
-     "Braces go on the upper teeth first, with a light, flexible wire that brings the front teeth forward and levels the bite."
+     "We start with braces on the upper teeth using a light, flexible wire that gently uprights the front teeth and begins leveling your bite."
     ],
     [
-     "The first months",
+     "The first few months",
      "stories/deepbite-2.jpg",
-     "The front teeth straighten up and the smile line evens out. This is when most people notice the change themselves."
+     "Your front teeth straighten up and your smile line opens out—this is usually when patients first spot a real difference in the mirror."
     ],
     [
      "The finish",
      "stories/deepbite-2.jpg",
-     "The lower teeth are lined up too, the bite opens so your teeth meet evenly, and you move into retainers."
+     "Your lower teeth are aligned too, your bite opens so teeth meet evenly without strain, and retainers keep everything steady."
     ]
    ],
    "compare": [
@@ -1090,37 +1102,37 @@
     "stories/deepbite-2.jpg"
    ],
    "labels": [
-    "Deep bite",
-    "With braces"
+    "Before: Deep bite",
+    "During: With braces"
    ],
    "you": true
   },
   "openbite": {
    "id": "openbite",
    "tag": "Ceramic braces",
-   "title": "Front teeth that don't meet",
-   "who": "Open bite, ceramic braces",
-   "time": "usually 12–24 months",
+   "title": "Front teeth that don’t touch when you bite",
+   "who": "Open bite with ceramic braces",
+   "time": "Typically 12–24 months",
    "ch": [
     [
      "Where you start",
      "stories/openbite-1.jpg",
-     "When you bite down, your upper and lower front teeth don't touch. Eating a sandwich or a dosa means tearing it with your side teeth."
+     "Even when your back teeth are closed, your upper and lower front teeth don’t meet. Biting into a sandwich or dosa means tearing it with your side teeth."
     ],
     [
      "Braces go on",
      "stories/openbite-1.jpg",
-     "First comes a full check of your bite and habits like tongue thrusting. Then tooth-coloured ceramic braces, so treatment stays discreet at work."
+     "We begin with a complete bite assessment—checking for habits like tongue thrusting—before placing tooth-coloured ceramic braces that stay discreet at work."
     ],
     [
      "Month by month",
      "stories/openbite-2.jpg",
-     "The front teeth are brought together, helped by small elastics you wear at home between visits."
+     "Gentle forces and small at-home elastics gradually bring your front teeth together between visits."
     ],
     [
      "The finish",
      "stories/openbite-2.jpg",
-     "Your front teeth overlap and meet properly, so you can bite normally. Retainers hold the new bite."
+     "Your front teeth meet with a healthy overlap so you can bite comfortably again, and retainers lock in your new bite."
     ]
    ],
    "compare": [
@@ -1128,37 +1140,37 @@
     "stories/openbite-2.jpg"
    ],
    "labels": [
-    "Open bite",
-    "With braces"
+    "Before: Open bite",
+    "During: With braces"
    ],
    "you": true
   },
   "child": {
    "id": "child",
    "tag": "Early treatment",
-   "title": "Gaps, and a bite that looks off",
-   "who": "Children with gaps and a crossbite",
-   "time": "usually 4–9 months",
+   "title": "Gaps and a bite that doesn’t line up",
+   "who": "Kids with gaps & crossbite",
+   "time": "Typically 4–9 months",
    "ch": [
     [
      "What you notice",
      "stories/crossbite-1.jpg",
-     "Gaps between your child's front teeth, and upper teeth that don't sit in front of the lower ones. Left alone, this can wear the teeth and affect how the jaw grows."
+     "Wide gaps between your child’s front teeth, or upper teeth sitting behind the lower ones. Left untreated, this can wear down teeth and affect healthy jaw growth."
     ],
     [
-     "A small brace goes on",
+     "A gentle starter brace",
      "stories/crossbite-1.jpg",
-     "A short, simple brace on the four upper front teeth and the first molars, often at around age 8."
+     "A compact, kid-friendly brace fitted on just the four upper front teeth and first molars—ideally around age 8."
     ],
     [
      "Month by month",
      "stories/crossbite-2.jpg",
-     "A spring wire moves the upper teeth forward and closes the gaps. Visits are quick, and most children soon forget the brace is there."
+     "A light spring wire gently guides the upper teeth forward and closes the gaps. Visits are short and easy, and most kids barely notice it’s there."
     ],
     [
      "The finish",
      "stories/crossbite-2.jpg",
-     "The gaps are closed and the upper teeth sit in front of the lower ones. It takes months, not years, with check-ups as the adult teeth come in."
+     "Gaps close and the upper teeth sit naturally in front of the lower ones. It takes months—not years—followed by simple check-ups as adult teeth come in."
     ]
    ],
    "compare": [
@@ -1166,8 +1178,8 @@
     "stories/crossbite-2.jpg"
    ],
    "labels": [
-    "Gaps and crossbite",
-    "Gaps closed"
+    "Before: Gaps & crossbite",
+    "After: Gaps closed"
    ],
    "you": true
   },
@@ -1353,29 +1365,29 @@
   "wedding": {
    "id": "wedding",
    "tag": "Clear aligners",
-   "title": "A year to the engagement, and one smile to get ready",
-   "who": "Bride-to-be, clear aligners",
-   "time": "often about 12 months",
+   "title": "A year to the engagement—and one smile to get ready",
+   "who": "Bride-to-be · Clear aligners",
+   "time": "Typically ~12 months",
    "ch": [
     [
      "The date is set",
      "stories/bride-bangles.jpg",
-     "Your engagement is a year away. The outfits are being chosen, the photographer is booked, and you are very particular about the bridal photos. One thing bothers you in every picture: your front teeth overlap."
+     "Your engagement is a year away. Outfits are finalized, the photographer is booked, and you want every bridal photo to feel effortless—except your overlapping front teeth keep stealing your focus."
     ],
     [
      "No metal in the photos",
      "stories/aligner-2.jpg",
-     "Braces would show at every function and in every selfie. So you go with clear aligners: thin, see-through trays, with every step planned before the first one goes in."
+     "Traditional braces would show up at every function and selfie. Clear aligners give you thin, virtually invisible trays—with every stage digitally mapped before day one."
     ],
     [
      "Month by month",
      "stories/bride-saree.jpg",
-     "A new tray every week or two, worn about 22 hours a day and taken out to eat. While the family argues over venues and menus, your teeth quietly move into line. Hardly anyone notices."
+     "Switch to a fresh tray every 1–2 weeks—worn ~22 hours a day and slipped out for meals. While the family debates venues and menus, your smile quietly transforms without anyone noticing."
     ],
     [
      "Smile, please",
      "stories/bride-mehendi.jpg",
-     "By the engagement, your smile is straighter and even. The photographer says \"smile\", and you do, without thinking about it. A retainer at night keeps it ready for the wedding album."
+     "By engagement day, your smile is straight, even, and natural. When the photographer says “smile,” you don’t think twice. Nighttime retainers keep it wedding-album ready."
     ]
    ],
    "compare": null,
