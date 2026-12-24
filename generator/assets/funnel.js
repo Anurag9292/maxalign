@@ -74,7 +74,7 @@ const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.ta
  return `<section class="lstory" aria-label="${esc(L.h)}"><h2>${esc(L.h)}</h2><p class="lsub">${esc(L.sub)}</p>
  <div class="ltabs" role="group" aria-label="Choose a problem">${L.tabs.map((x,k)=>`<button type="button" data-ls="${k}" aria-pressed="${S.ls===k}">${esc(x[1])}</button>`).join('')}</div>
  <p class="sq">${esc(head)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
- ${ba(st.compare,st.labels,'2/1')}
+ ${st.compare?ba(st.compare,st.labels,'2/1'):`<div class="solo"><img src="${IMG+st.ch[0][1]}" alt="" loading="lazy"></div>`}
  <div class="rail chap" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
  <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
  <p class="tiny">${esc(L.note)}</p></section>`};
