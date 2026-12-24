@@ -68,7 +68,7 @@ const storyBlock=()=>{const st=storyFor();
  <div class="rail chap" data-rail-box tabindex="0" aria-label="Their story, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
  <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through their story</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
  ${st.compare?ba(st.compare,st.labels,st.ratio):''}
- <p class="tiny" style="margin-top:8px">${esc((t.landStories||{}).note||'A treatment journey from our clinic. Every mouth is different; your plan is set at your visit.')}</p></div>`};
+ <p class="tiny" style="margin-top:8px">${esc((t.landStories||{}).note||'An example treatment journey. The treatment photos are samples, not our own patients. Every mouth is different; your plan is set at your visit.')}</p></div>`};
 /* stories on the landing page, one tab per problem; only for treatments with "landStories" */
 const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.tabs[S.ls],st=F.stories[id];
  return `<section class="lstory" aria-label="${esc(L.h)}"><h2>${esc(L.h)}</h2><p class="lsub">${esc(L.sub)}</p>
