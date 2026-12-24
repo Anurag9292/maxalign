@@ -81,7 +81,7 @@
    "id": "Ci9DQUlRQUNvZENodHljRjlvT21wSVoxWTVVSFV4Wkd0NGFrWmZUR0puUlVaVVFYYxAB"
   },
   "praveen": {
-   "name": "praveen prakash",
+   "name": "Praveen Prakash",
    "for": "Clear aligners",
    "gist": "Got aligners here, felt the case was handled very well, and is happy with the results.",
    "text": "",
@@ -579,105 +579,105 @@
    "q": "clear aligners marathahalli",
    "scene": "aligners",
    "hero": "work-1.jpg",
-   "h1": "Invisible aligners, for every budget",
-   "lead": "Clear, removable aligners planned by an orthodontist. We'll show you the options, from Invisalign to more affordable brands.",
+   "h1": "Clear aligners, tailored to every budget",
+   "lead": "Clear, removable aligners planned by Dr. Ayushi, MDS Orthodontist. We’ll walk you through every option—from Invisalign to trusted, budget-friendly brands.",
    "facts": [
     [
-     "Removable",
-     "Eat what you like"
+     "Removable trays",
+     "Eat & brush normally"
     ],
     [
-     "22 h",
-     "A day to wear them"
+     "20–22 hrs/day",
+     "Easy daily wear"
     ],
     [
-     "Options",
-     "For every budget"
+     "Flexible options",
+     "Invisalign & value brands"
     ]
    ],
-   "sceneCap": "The tray moves each tooth a little at a time.",
+   "sceneCap": "Each custom tray gently guides your teeth into alignment, step by step.",
    "q1": {
-    "h": "What would you like to fix?",
+    "h": "What would you like to improve?",
     "o": [
      [
-      "Crooked or crowded teeth",
-      "Overlapping or twisted",
+      "Crowded or crooked teeth",
+      "Overlapping or rotated",
       "tooth"
      ],
      [
       "Gaps between teeth",
-      "Spaces you can see",
+      "Visible spaces when you smile",
       "gap"
      ],
      [
-      "Teeth that stick out",
-      "Front teeth pushed forward",
+      "Protruding front teeth",
+      "Upper teeth angled forward",
       "arrow"
      ],
      [
-      "Teeth moved after braces",
-      "Relapse",
+      "Teeth shifted after braces",
+      "Orthodontic relapse",
       "bite"
      ]
     ]
    },
    "q2": {
-    "h": "What matters most to you?",
+    "h": "What’s your top priority?",
     "o": [
      [
-      "Nobody should notice",
-      "Clear and removable",
+      "Staying discreet",
+      "Virtually invisible & removable",
       "eye"
      ],
      [
-      "Keeping the cost down",
-      "Compare with braces too",
+      "Staying on budget",
+      "Compare aligners & braces",
       "rupee",
       {
        "alt": "braces"
       }
      ],
      [
-      "Finishing sooner",
-      "Fewer months",
+      "Faster results",
+      "Shortest possible timeline",
       "clock"
      ],
      [
       "Not sure yet",
-      "Help me choose",
+      "Help me decide",
       "help"
      ]
     ]
    },
-   "plan": "Clear aligners",
+   "plan": "Clear Aligners",
    "alt": {
-    "braces": "Clear aligners or braces: we'll compare both"
+    "braces": "Clear Aligners or Braces (Side-by-Side Comparison)"
    },
-   "time": "6 to 18 months",
-   "visits": "Check-ups every 6 to 8 weeks",
+   "time": "6–18 months",
+   "visits": "Quick check-ins every 6–8 weeks",
    "steps": [
     [
-     "Scan",
-     "A quick digital scan of your teeth and bite."
+     "3D Smile Scan",
+     "A quick, mess-free digital scan of your teeth and bite."
     ],
     [
      "Compare options",
-     "Brands, timelines and cost side by side."
+     "Review brands, timelines, and transparent costs side by side."
     ],
     [
-     "Wear and switch",
-     "New trays every 1 to 2 weeks, about 22 hours a day."
+     "Wear & switch",
+     "Fresh trays every 1–2 weeks, worn 20–22 hours a day."
     ],
     [
-     "Keep it",
-     "A retainer holds your new smile in place."
+     "Retainers",
+     "Lock in your new smile for good."
     ]
    ],
    "solo": [
     "stories/aligner-2.jpg",
     "A clear aligner tray: thin, removable and hard to spot."
    ],
-   "reason": "Clear aligners",
+   "reason": "Clear Aligners",
    "slug": "clear-aligners",
    "more": "services/invisible-aligners",
    "stories": [
@@ -687,18 +687,18 @@
     "smile"
    ],
    "landStories": {
-    "h": "Which one sounds like you?",
-    "sub": "Pick one and see how clear aligners fit into real life.",
+    "h": "Which story sounds like yours?",
+    "sub": "Tap a story to see how clear aligners fit into everyday life.",
     "tabs": [
      [
       "wedding",
-      "Wedding coming up",
+      "Wedding smile",
       "A year to the engagement—and one smile to get ready"
      ],
      [
       "aligners",
-      "Busy at work",
-      "Straight teeth without anyone at work knowing"
+      "Discreet at work",
+      "Straighter teeth—without anyone at work noticing"
      ]
     ]
    },
@@ -706,7 +706,13 @@
     "praveen",
     "dhruba",
     "harish"
-   ]
+   ],
+   "pageTitle": "Clear Aligners in Marathahalli | MaxAlign Dental",
+   "reviewText": {
+    "h": "What our patients say on Google",
+    "by": " · Based on ",
+    "link": "Read full review on Google →"
+   }
   },
   "invisalign": {
    "who": "A working professional who wants straight teeth without anyone at work noticing.",
@@ -1186,29 +1192,29 @@
   "smile": {
    "id": "smile",
    "tag": "Alignment",
-   "title": "A smile that looks even in photos",
-   "who": "Slightly crooked front teeth",
-   "time": "usually 6–12 months",
+   "title": "A smile that looks effortlessly even in photos",
+   "who": "Mildly crooked front teeth",
+   "time": "Typically 6–12 months",
    "ch": [
     [
      "Where you start",
      "dr-desk.jpg",
-     "Slightly crooked, overlapping front teeth make your smile look uneven. Nothing painful, just something you notice every time you see a photo."
+     "Mildly crooked or overlapping front teeth make your smile look uneven. Nothing painful—just the one detail your eyes jump to in every photo."
     ],
     [
      "The plan",
      "chairside.jpg",
-     "A scan and a smile plan show how your teeth will move, then a short course of alignment begins."
+     "A 3D scan and digital preview show exactly how your teeth will shift, followed by a focused, short course of clear aligners."
     ],
     [
      "Month by month",
      "stories/aligner-worn.jpg",
-     "Small, steady movements every few weeks line up the front teeth."
+     "Gentle, steady shifts every couple of weeks gradually bring your front teeth into a smooth curve."
     ],
     [
      "The finish",
      "with-patient.jpg",
-     "An even, natural-looking smile line. A thin retainer behind the front teeth keeps it that way."
+     "A balanced, natural-looking smile line—protected long-term by a slim, hidden retainer behind your front teeth."
     ]
    ],
    "compare": null,
@@ -1221,30 +1227,30 @@
   "aligners": {
    "id": "aligners",
    "tag": "Invisalign & clear aligners",
-   "title": "Straight teeth without anyone at work knowing",
-   "who": "Working professionals, clear aligners",
-   "time": "usually 6–18 months",
+   "title": "Straighter teeth—without anyone at work noticing",
+   "who": "Working professionals · Clear aligners",
+   "time": "Typically 6–18 months",
    "last": "chairside",
    "ch": [
     [
      "What you want",
      "stories/aligner-2.jpg",
-     "Straighter teeth, but no metal. You have meetings and client calls every day, so treatment has to be close to invisible."
+     "Straighter teeth without metal brackets. With back-to-back meetings and client calls, you need a treatment that stays virtually invisible."
     ],
     [
      "The plan",
      "chairside.jpg",
-     "A 3D scan maps every tooth, and the orthodontist walks you through the plan on screen, showing how each tooth will move. Tiny tooth-coloured attachments help the aligners grip."
+     "A quick 3D scan maps your smile, and Dr. Ayushi previews your step-by-step tooth movement on screen. Tiny tooth-coloured attachments help the trays guide each tooth precisely."
     ],
     [
      "Month by month",
      "stories/aligner-worn.jpg",
-     "A new set of clear aligners every 1–2 weeks, each moving your teeth a fraction of a millimetre. You wear them 20–22 hours a day and take them out to eat and brush."
+     "Switch to a fresh set of clear trays every 1–2 weeks, each making gentle, millimetre-level shifts. Wear them 20–22 hours a day and simply slip them out for meals and brushing."
     ],
     [
      "The finish",
      "with-patient.jpg",
-     "Your last aligner is done. You take home a retainer to wear at night, so the result stays put."
+     "Once your final tray is complete, a slim nighttime retainer locks in your new smile—no one at the office even realized you were in treatment."
     ]
    ],
    "compare": null,
