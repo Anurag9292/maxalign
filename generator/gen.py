@@ -104,7 +104,7 @@ def page(path, title, desc, body, schema=(), active=None, ogtype="website"):
 <div><h3>Clinic</h3><ul><li><a href="{rel(path,'drprofile')}">Dr. Ayushi Verma</a></li><li><a href="{rel(path,'appointment')}">Book an appointment</a></li><li><a href="{rel(path,'contact')}">Visit and contact</a></li><li><a href="{rel(path,'blogs')}">Blog and guides</a></li></ul></div>
 </div>
 <p class="fguides"><b>Popular guides</b> {guides}</p>
-<p class="legal">© MaxAlign Dental Clinic, Marathahalli, Bengaluru. Information on this site is general; your dentist will advise what suits you. <a href="{rel(path,'privacy')}">Privacy</a></p>
+<p class="legal">© MaxAlign Dental Clinic, Marathahalli, Bengaluru. Information on this site is general; your dentist will advise what suits you. <a href="{rel(path,'privacy')}">Privacy</a> · <a href="{rel(path,'book')}">Find my treatment</a></p>
 </div></footer>
 <nav class="dock" aria-label="Quick actions"><a class="btn ghost" href="tel:{PHONE_TEL}" data-where="dock">Call</a><a class="btn wa" href="https://wa.me/{WA}" data-where="dock">WhatsApp</a><a class="btn" href="{rel(path,'appointment')}">Book</a></nav>
 <script src="{asset(path,'gsap.min.js')}" defer></script>
@@ -467,3 +467,15 @@ print("pages:",len(urls))
 # ---------- ad landing + booking flow (/book/...), noindex, not in the sitemap
 import funnel
 print("book pages:", funnel.build(OUT))
+
+# ---------- list of the /book/ pages, linked from the footer; noindex like the pages it lists
+_bt=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'funnel','content.json')))['treatments']
+def book_cards(keys):
+    return ''.join(f'<a class="card" href="{rel(p,"book/"+_bt[k]["slug"])}"><h3>{E(_bt[k]["tab"])}</h3><p>{E(_bt[k]["h1"])}</p><span class="more">Open</span></a>' for k in keys)
+_ortho=[k for k in ("braces","aligners","invisalign") if k in _bt]
+p='book'; items=[("Home",""),("Find my treatment",p)]
+body=f'''<section class="hero"><div class="wrap" style="grid-template-columns:minmax(0,1fr)"><div>{crumbs_html(p,items)}
+<h1>Find my treatment</h1><p class="lead">Choose what you need. Two quick questions, then pick a time.</p></div></div></section>
+<section class="band" style="padding-top:clamp(40px,5vw,64px)"><div class="wrap"><h2>Braces and aligners</h2><div class="cards" style="margin:24px 0 56px">{book_cards(_ortho)}</div>
+<h2>Other treatments</h2><div class="cards" style="margin-top:24px">{book_cards([k for k in _bt if k not in _ortho])}</div></div></section>'''
+write(p,page(p,"Find My Treatment | MaxAlign Dental","Choose a treatment, answer two quick questions and pick a time at MaxAlign Dental, Marathahalli.",body,[ORG,crumbs_ld(items)]).replace('<link rel="canonical"','<meta name="robots" content="noindex, follow">\n<link rel="canonical"',1))
