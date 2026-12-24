@@ -22,6 +22,73 @@
    "Munnekollal Main Road"
   ]
  ],
+ "_how_reviews_work": "Real Google reviews. 'gist' is our short third-person summary, shown without quote marks. When the patient's exact words are available put them in 'text' and the card shows them as a quote. 'photo' is optional and needs the patient's OK. A treatment's 'reviews' lists ids in order.",
+ "reviews": {
+  "pran": {
+   "name": "Pran N gowda",
+   "for": "Braces",
+   "gist": "Ten months into braces and very happy with the results so far. Had every question and doubt cleared along the way.",
+   "text": "",
+   "photo": "reviews/pran.jpg",
+   "id": "ChdDSUhNMG9nS0VJQ0FnSUNsenB2dW9BRRAB"
+  },
+  "subrah": {
+   "name": "Subrahmanyam Kanchumarti",
+   "for": "Son's braces",
+   "gist": "Was told to expect 10 to 11 months for their son, and saw a big improvement by month seven.",
+   "text": "",
+   "photo": "",
+   "id": "ChdDSUhNMG9nS0VJQ0FnSUNqdWF6RnVnRRAB"
+  },
+  "reshma": {
+   "name": "reshma singh",
+   "for": "Braces",
+   "gist": "Had lost hope after an earlier experience with braces. Six months on, was delighted with the result.",
+   "text": "",
+   "photo": "reviews/reshma.jpg",
+   "id": "ChZDSUhNMG9nS0VJQ0FnSUQ1OTZMN0pBEAE"
+  },
+  "sushma": {
+   "name": "Sushma Kalshetty",
+   "for": "Braces, completed",
+   "gist": "Finished the whole journey here, from the first consultation to braces off, and saw steady progress all through.",
+   "text": "",
+   "photo": "reviews/sushma.jpg",
+   "id": "ChZDSUhNMG9nS0VJQ0FnSUNwOHVqREpBEAE"
+  },
+  "harish": {
+   "name": "Harish Mohanty",
+   "for": "Daughter's orthodontic treatment",
+   "gist": "Saw their daughter's teeth line up well in two months. She now feels confident at school.",
+   "text": "",
+   "photo": "reviews/harish.jpg",
+   "id": "ChdDSUhNMG9nS0VJQ0FnSUNabk1pem13RRAB"
+  },
+  "asraf": {
+   "name": "Asraf Sk",
+   "for": "Braces",
+   "gist": "Was shown a scan of the expected result. Found the clinic clean and the appointments well managed.",
+   "text": "",
+   "photo": "",
+   "id": "ChdDSUhNMG9nS0VJQ0FnTURJNGZiRjFnRRAB"
+  },
+  "dhruba": {
+   "name": "Dhruba",
+   "for": "Invisalign",
+   "gist": "Had every question answered with patience, liked the treatment plan, and found the price lower than at other clinics.",
+   "text": "",
+   "photo": "reviews/dhruba.jpg",
+   "id": "Ci9DQUlRQUNvZENodHljRjlvT21wSVoxWTVVSFV4Wkd0NGFrWmZUR0puUlVaVVFYYxAB"
+  },
+  "praveen": {
+   "name": "praveen prakash",
+   "for": "Clear aligners",
+   "gist": "Got aligners here, felt the case was handled very well, and is happy with the results.",
+   "text": "",
+   "photo": "reviews/praveen.jpg",
+   "id": "Ci9DQUlRQUNvZENodHljRjlvT21OaU5raFBURmhSZVhsaWRUTjBUelZDWXpoaVdYYxAB"
+  }
+ },
  "treatments": {
   "rootcanal": {
    "who": "A throbbing toothache that kept them up. They search late at night.",
@@ -491,7 +558,8 @@
       "A year to the engagement, and one smile to get ready"
      ]
     ]
-   }
+   },
+   "reviews": ["reshma", "pran", "harish", "sushma", "subrah", "asraf"]
   },
   "aligners": {
    "who": "Wants straighter teeth on a budget, without metal braces.",
@@ -621,7 +689,12 @@
       "Straight teeth without anyone at work knowing"
      ]
     ]
-   }
+   },
+   "reviews": [
+    "praveen",
+    "dhruba",
+    "harish"
+   ]
   },
   "invisalign": {
    "who": "A working professional who wants straight teeth without anyone at work noticing.",
@@ -735,6 +808,11 @@
     "aligners",
     "aligners",
     "aligners"
+   ],
+   "reviews": [
+    "dhruba",
+    "praveen",
+    "harish"
    ]
   },
   "wisdom": {
@@ -849,7 +927,7 @@
    "facts": [
     [
      "4.9 ★",
-     "159 Google reviews"
+     "160 Google reviews"
     ],
     [
      "Open daily",
