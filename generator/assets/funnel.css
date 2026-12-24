@@ -203,11 +203,84 @@ h3{font-size:1.25rem;letter-spacing:-.01em;margin:6px 0 8px}
 .fast svg{flex:none;color:var(--err)}.fast b{color:oklch(40% .15 27)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* page frame: one column, phone-first; on wide screens a centred column on the clinic teal */
+/* page frame: one column, phone-first; the laptop layout is at the end of this file */
 .app{max-width:520px;margin:0 auto;min-height:100dvh;background:var(--paper);display:flex;flex-direction:column;position:relative}
 .scr{display:flex;flex-direction:column;min-height:100dvh}
 .scr>*{flex-shrink:0}
-@media(min-width:620px){body{background:var(--wall)}.app{box-shadow:0 0 80px oklch(10% .03 220/.35)}}
 .top{padding-top:calc(12px + env(safe-area-inset-top))}
 .more{display:block;text-align:center;font-size:.88rem;margin:4px 0 0}
 .status.req{background:oklch(100% 0 0/.14)}
+
+/* stories on the landing page */
+.lstory{margin:26px 0 20px}
+.lstory h2{font-size:1.65rem}
+.lstory .lsub{color:var(--muted);font-size:.95rem;margin:0 0 12px}
+.ltabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.ltabs button{border:0;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--rule);min-height:44px;padding:6px 12px;font-size:.92rem;color:var(--ink);cursor:pointer}
+.ltabs button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:none}
+.lstory .ba{margin-bottom:14px}
+.lstory .rail.chap img{aspect-ratio:2/1}
+
+/* laptop layout */
+@media(min-width:900px){
+.app{max-width:none}
+.scr>*{width:100%;max-width:760px;margin-inline:auto}
+.scr>.top{max-width:1160px;padding:18px 24px 14px}
+.top .logo{height:40px}
+.prog{height:6px}
+.pad{padding-inline:0}
+.grow{flex:none}
+.stepl{margin-top:12px}
+.qh{font-size:2.6rem;margin-top:28px}
+.opts{grid-template-columns:1fr 1fr;gap:14px}
+.opt{padding:20px}
+.dock{position:static;background:none;padding:20px 0 48px}
+.dock .btn{max-width:420px;margin-inline:auto}
+.slots{grid-template-columns:repeat(6,minmax(0,1fr))}
+.days,.rail{margin-inline:0;padding-inline:0}
+.day{flex:1}
+.rail figure,.rail.chap figure{width:48%;scroll-snap-align:start}
+.ba{aspect-ratio:2/1}
+.doc{grid-template-columns:170px minmax(0,1fr)}
+.doc img{width:170px;height:210px}
+.center{padding-top:24px}
+
+/* landing: words and buttons on the left, photo on the right, then the stories full width */
+.scr[data-step=land]{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto auto auto auto auto minmax(0,1fr);column-gap:56px;align-content:start;max-width:1160px;margin:0 auto;padding:0 24px 56px}
+.scr[data-step=land]>*{max-width:none;margin:0}
+.scr[data-step=land]>.top{grid-column:1/-1;padding-inline:0}
+.scr[data-step=land]>.hero,.scr[data-step=land]>.pad{display:contents}
+.scr[data-step=land] .hero::after{content:none}
+.scr[data-step=land] .hero>img{grid-column:2;grid-row:2/8;height:560px;border-radius:28px;margin-top:8px}
+.scr[data-step=land] .hero .chips{position:static;grid-column:1;grid-row:2;margin-top:40px}
+.scr[data-step=land] .hero h1{position:static;grid-column:1;grid-row:3;color:var(--ink);font-size:clamp(2.7rem,4.2vw,3.6rem);margin:20px 0 0}
+.scr[data-step=land] .lead{grid-column:1;grid-row:4;font-size:1.15rem;margin:18px 0 0!important}
+.scr[data-step=land] .facts{grid-column:1;grid-row:5;margin:22px 0 0}
+.scr[data-step=land] .facts div{padding:16px 14px}
+.scr[data-step=land] .facts span{font-size:.82rem}
+.scr[data-step=land]>.dock{grid-column:1;grid-row:6;padding:24px 0 0;grid-template-columns:1.25fr 1fr;align-items:center}
+.scr[data-step=land]>.dock .btn{max-width:none}
+.scr[data-step=land]>.dock .row2 .btn{min-height:54px;font-size:.9rem;padding-inline:8px}
+.scr[data-step=land] .scene-card,.scr[data-step=land] .lstory,.scr[data-step=land] .more{grid-column:1/-1}
+.scr[data-step=land] .scene-card{margin:40px 0 16px;padding:28px}
+.scr[data-step=land] .scene-card .scene{max-height:230px;margin:-20px 0 -14px}
+.top .logo{mix-blend-mode:multiply}
+.top .ibtn{width:auto;height:46px;border-radius:999px;padding:0 18px;display:flex;align-items:center;gap:8px;font-weight:500}
+.top .ibtn::after{content:"093215 33345"}
+.top .ibtn.wa::after{content:"WhatsApp"}
+
+.lstory{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:28px;margin:72px 0 0}
+.lstory>*{grid-column:1/-1}
+.lstory h2{font-size:2.6rem;margin-bottom:8px}
+.lstory .lsub{font-size:1.1rem;margin-bottom:20px}
+.ltabs{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:26px}
+.ltabs button{min-height:50px;font-size:1rem}
+.ltabs button:not([aria-pressed=true]):hover{background:var(--accent-soft)}
+.lstory .sq{font-size:1.6rem}
+.lstory .ba{grid-column:1;align-self:start;margin:6px 0 0}
+.lstory .rail.chap{grid-column:2;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow:visible;padding:0;margin:6px 0 0}
+.lstory .rail.chap figure{width:auto}
+.lstory .rail.chap img,.lstory .railnav{display:none} /* the slider beside it already shows both photos */
+.lstory .rail.chap figcaption{padding:16px;font-size:.92rem}
+.lstory>.tiny:last-child{margin-top:14px}
+}

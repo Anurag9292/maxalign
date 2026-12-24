@@ -4,7 +4,7 @@ One page per ad group. Content (questions, plans, stories, photo lists) is in fu
 the shared behaviour is assets/funnel.js and assets/funnel.css. Run from gen.py, or alone:
     python3 funnel.py ../public
 """
-import html, json, os, sys
+import hashlib, html, json, os, sys
 import scenes
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,14 +23,14 @@ PAGE = '''<!DOCTYPE html>
 <meta name="theme-color" content="#f8f7f2">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;600&family=Funnel+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="/assets/funnel.css">
+<link rel="stylesheet" href="/assets/funnel.css?v={v}">
 <link rel="preload" as="image" href="/assets/img/{hero}">
 </head>
 <body>
 <main class="app" id="app"><noscript><div class="pad"><h1>{h1}</h1><p>{lead}</p><p><a href="https://wa.me/919321533345">Book on WhatsApp</a> or call <a href="tel:+919321533345">093215 33345</a>.</p></div></noscript><div class="toast" id="toast" role="status"></div></main>
 <script>window.FUNNEL={data}</script>
 <script src="/assets/gsap.min.js" defer></script>
-<script src="/assets/funnel.js" defer></script>
+<script src="/assets/funnel.js?v={v}" defer></script>
 <script src="/assets/track.js" defer></script>
 </body>
 </html>
@@ -39,6 +39,8 @@ PAGE = '''<!DOCTYPE html>
 
 def build(out):
     c = json.load(open(os.path.join(HERE, 'funnel', 'content.json')))
+    # assets are cached for a week, so the links change whenever the files do
+    v = hashlib.md5(b''.join(open(os.path.join(HERE, 'assets', f), 'rb').read() for f in ('funnel.css', 'funnel.js'))).hexdigest()[:8]
     for key, t in c['treatments'].items():
         stories = {i: c['stories'][i] for i in t.get('stories', []) if i in c['stories']}
         scene = scenes.S.get(t['scene'], '')
@@ -46,7 +48,7 @@ def build(out):
         # keep "</script>" out of the inline JSON
         js = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
         page = PAGE.format(title=E(f"{t.get('title', t['h1'])} | MaxAlign Dental, Marathahalli"), desc=E(t['lead']), more=t['more'],
-                           hero=t['hero'], h1=E(t['h1']), lead=E(t['lead']), data=js)
+                           hero=t['hero'], h1=E(t['h1']), lead=E(t['lead']), data=js, v=v)
         d = os.path.join(out, 'book', t['slug'])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w').write(page)
