@@ -25,12 +25,12 @@ const I={ /* small line icons */
 };
 const ic=n=>`<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]}</svg>`;
 
-/* Ad booking flow: landing → 2 questions → plan → doctor → time → details → WhatsApp request.
+/* Ad booking flow: landing (stories, reviews, plan, doctor) → one booking page → WhatsApp request.
    Content comes from window.FUNNEL (built from generator/funnel/content.json). */
 const F=window.FUNNEL,t=F.t,IMG=F.img;
 const WA_NUM='919321533345',PHONE='093215 33345',TEL='tel:+919321533345',WA='https://wa.me/'+WA_NUM,MAPS='https://maps.google.com/maps?cid=14929642138053355949';
 const ADDR='Anjanadri Krest, 1st floor, Munnekollal Main Road, Marathahalli, Bengaluru 560037';
-const STEPS=['land','q1','q2','plan','trust','time','details','done'];
+const STEPS=['land','book','done'];
 const S={i:0,ls:0,a1:null,a2:null,day:0,slot:null,name:'',phone:'',note:''};
 const app=document.getElementById('app'),toastEl=document.getElementById('toast');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,31 +51,38 @@ const opt1=()=>S.a1!=null?t.q1.o[S.a1]:null,opt2=()=>S.a2!=null?t.q2.o[S.a2]:nul
 const urgent=()=>!!(opt2()&&opt2()[3]&&opt2()[3].urgent);
 const planName=()=>{const o=opt2(),x=o&&o[3]&&o[3].alt;return x&&t.alt&&t.alt[x]||t.plan};
 const reason=()=>t.reason+(opt1()?` (${opt1()[0]})`:'');
-const skipped=k=>urgent()&&(k==='plan'||k==='trust');
 
 const waIcon='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg>';
 const phIcon='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M5.6 2.5l2.2 2.6c.4.5.4 1.1 0 1.6L6.6 8.1a11 11 0 0 0 5.3 5.3l1.4-1.2c.5-.4 1.1-.4 1.6 0l2.6 2.2c.5.4.6 1.1.2 1.6l-1 1.3c-.6.7-1.5 1-2.4.8C8.5 17 3 11.5 1.9 5.7c-.2-.9.1-1.8.8-2.4l1.3-1c.5-.4 1.2-.3 1.6.2z"/></svg>';
 const hdr=(back=true)=>`<div class="top">${back?`<button class="back" data-go="back" aria-label="Back"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`:''}<a href="/" aria-label="MaxAlign Dental home" style="margin-right:auto"><img class="logo" src="${IMG}logo.png" alt="MaxAlign Dental" width="97" height="30"></a><a class="ibtn wa" href="${WA}" target="_blank" rel="noopener" data-where="funnel-header" aria-label="WhatsApp the clinic">${waIcon}</a><a class="ibtn" href="${TEL}" data-where="funnel-header" aria-label="Call ${PHONE}">${phIcon}</a></div>`;
-const prog=(n,label)=>`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="${n}" aria-label="Booking progress"><i style="width:${n/6*100}%"></i></div><p class="stepl">${label} · Step ${n} of 6</p>`;
 const dock=(main,extra='')=>`<div class="dock">${main}${extra}</div>`;
 const sceneBox=cap=>F.scene?`<div class="scene-card">${F.scene}<p class="scap">${esc(cap)}</p><button class="replay" data-replay type="button">Replay</button></div>`:'';
 const ba=(pair,labels,ratio)=>`<div class="ba" style="--p:50%${ratio?';aspect-ratio:'+ratio:''}"><img src="${IMG+pair[0]}" alt="${esc(labels[0])}" loading="lazy"><img class="af" src="${IMG+pair[1]}" alt="${esc(labels[1])}" loading="lazy"><span class="hd"></span><span class="lb l">${esc(labels[0])}</span><span class="lb r">${esc(labels[1])}</span><input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></div>`;
-const storyFor=()=>{const ids=t.stories||[];const id=ids[S.a1??0]||ids[0];return id&&F.stories[id]||null};
-const storyBlock=()=>{const st=storyFor();
- if(!st){if(t.ba)return `<h3>A case from the clinic</h3>${ba(t.ba,t.ba.slice(2),t.baR)}<p class="tiny" style="margin-top:8px">${esc(t.baCap)}</p>`;
-  if(t.solo)return `<h3>At the clinic</h3><div class="solo"><img src="${IMG+t.solo[0]}" alt="" loading="lazy"></div><p class="tiny" style="margin-top:8px">${esc(t.solo[1])}</p>`;return ''}
- return `<h3>${st.you?'How it usually goes':'A patient like you'}</h3><div class="story"><p class="sq">${esc(st.title)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
- <div class="rail chap" data-rail-box tabindex="0" aria-label="Their story, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
- <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>
- ${st.compare?ba(st.compare,st.labels,st.ratio):''}</div>`};
-/* stories on the landing page, one tab per problem; only for treatments with "landStories" */
-const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.tabs[S.ls],st=F.stories[id];
+const storyCard=(st,head)=>`<p class="sq">${esc(head||st.title)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
+ ${st.compare?ba(st.compare,st.labels,'2/1'):st.cover?`<div class="solo cover"><img src="${IMG+st.cover}" alt="" loading="lazy"></div>`:''}
+ <div class="rail chap${st.compare?'':st.cover?' pics':' pics four'}" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
+ <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div>`;
+/* stories with one tab per problem; only for treatments with "landStories" */
+const landStory=()=>{const L=t.landStories;if(!L)return '';const [id,,head]=L.tabs[S.ls];
  return `<section class="lstory" aria-label="${esc(L.h)}"><h2>${esc(L.h)}</h2><p class="lsub">${esc(L.sub)}</p>
  <div class="ltabs" role="group" aria-label="Choose a problem">${L.tabs.map((x,k)=>`<button type="button" data-ls="${k}" aria-pressed="${S.ls===k}">${esc(x[1])}</button>`).join('')}</div>
- <p class="sq">${esc(head)}</p><p class="tiny" style="margin:0 0 10px">${esc(st.who)} · ${esc(st.time)}</p>
- ${st.compare?ba(st.compare,st.labels,'2/1'):`<div class="solo${st.cover?' cover':''}"><img src="${IMG+(st.cover||st.ch[0][1])}" alt="" loading="lazy"></div>`}
- <div class="rail chap${st.cover?' pics':''}" data-rail-box tabindex="0" aria-label="The journey, chapter by chapter">${st.ch.map(([h,img,txt],n)=>`<figure><img src="${IMG+img}" alt="" loading="lazy"><figcaption><b>${n+1}. ${esc(h)}</b>${esc(txt)}</figcaption></figure>`).join('')}</div>
- <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe through the journey</span><button data-rail="-1" aria-label="Previous chapter">‹</button><button data-rail="1" aria-label="Next chapter">›</button></div></section>`};
+ ${storyCard(F.stories[id],head)}</section>`};
+/* stories that have no tab of their own, or a clinic photo for treatments without a story */
+const moreStories=()=>{const tabs=t.landStories?t.landStories.tabs.map(x=>x[0]):[],all=[...new Set(t.stories||[])],xs=all.filter(id=>!tabs.includes(id)).map(id=>F.stories[id]);
+ if(xs.length)return xs.map((st,n)=>`<section class="lstory">${n?'':`<h2>${st.you?'How it usually goes':'A patient like you'}</h2>`}${storyCard(st)}</section>`).join('');
+ if(all.length)return '';
+ const pic=(h,x,cap)=>`<section class="lstory lcase"><h2>${h}</h2>${x}<p class="cap">${esc(cap)}</p></section>`;
+ return t.ba?pic('A case from the clinic',ba(t.ba,t.ba.slice(2),t.baR),t.baCap):t.solo?pic('At the clinic',`<div class="solo"><img src="${IMG+t.solo[0]}" alt="" loading="lazy"></div>`,t.solo[1]):''};
+const planBlock=()=>`<section class="lplan"><div class="match"><small>What usually happens</small><h2>${esc(t.plan)}</h2><p>${esc(t.time)} · ${esc(t.visits)}</p></div>
+ <div class="lp2"><div><h3>Step by step</h3><ol class="steps">${t.steps.map(([b,s],k)=>`<li><i>${k+1}</i><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol></div>${sceneBox(t.sceneCap)}</div>
+ <div class="cost">${ic('rupee')}<div><b>Cost</b><br>Dr. Ayushi explains your options and the full cost at your first visit, before anything starts.</div></div></section>`;
+const docBlock=()=>`<section class="ldoc"><h2>You'll see Dr. Ayushi Verma</h2>
+ <div class="doc"><img src="${IMG}dr-ayushi.jpg" alt="Dr. Ayushi Verma" loading="lazy"><div><h2>Dr. Ayushi Verma</h2><p class="tiny" style="margin:0">MDS, Orthodontics and Dentofacial Orthopaedics</p><div class="creds"><span>MDS</span><span>BDS</span><span>Certified Invisalign provider</span></div></div></div>
+ <div class="dside">${F.reviews.length?'':`<a class="rating" href="${MAPS}" target="_blank" rel="noopener"><b>4.9</b><div><span class="st">★★★★★</span><small>160 reviews on Google. Read them on Maps.</small></div></a>`}
+ <ul class="why"><li>The same doctor plans and checks your treatment</li><li>Options and full cost explained before you decide</li><li>Open every day, 10 AM to 8:30 PM, including Sundays</li></ul>
+ <p class="prof"><a href="/drprofile">Dr. Ayushi's full profile</a></p></div>
+ <h3>Inside the clinic</h3><div class="rail" data-rail-box tabindex="0" aria-label="Clinic photos">${F.clinic.map(([f,c])=>`<figure><img src="${IMG+f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
+ <div class="railnav"><button data-rail="-1" aria-label="Previous photo">‹</button><button data-rail="1" aria-label="Next photo">›</button></div></section>`;
 /* Google reviews on the landing page; each card opens that review on Google */
 const revUrl=id=>`https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1s${id}!2m1!1s0x3bae135075e27577:0xcf30be6c865fa9ad?hl=en`;
 /* a treatment can set its own wording in "reviewText" */
@@ -83,45 +90,32 @@ const RT=Object.assign({h:'What patients say on Google',by:' from ',link:'Read t
 const reviews=()=>!F.reviews.length?'':`<section class="revs" aria-label="Google reviews"><h2>${esc(RT.h)}</h2><p class="lsub"><b>4.9</b> <span class="st" aria-hidden="true">★★★★★</span>${esc(RT.by)}<a href="${MAPS}" target="_blank" rel="noopener">160 Google reviews</a></p>
  <div class="rail revrail" data-rail-box tabindex="0" aria-label="Reviews">${F.reviews.map(r=>`<a class="rev" href="${revUrl(r.id)}" target="_blank" rel="noopener" data-review="${esc(r.name)}"><span class="who"><span class="av" aria-hidden="true">${r.photo?`<img src="${IMG+r.photo}" alt="" loading="lazy">`:esc(r.name[0].toUpperCase())}</span><span><b>${esc(r.name)}</b><small>${esc(r.for)}</small></span></span><span class="st" role="img" aria-label="5 stars">★★★★★</span>${r.text?`<q>${esc(r.text)}</q>`:`<span class="gist">${esc(r.gist)}</span>`}<span class="go">${esc(RT.link)}</span></a>`).join('')}</div>
  <div class="railnav"><span class="tiny" style="margin-right:auto">Swipe for more reviews</span><button data-rail="-1" aria-label="Previous review">‹</button><button data-rail="1" aria-label="Next review">›</button></div></section>`;
-const optBtn=(o,k,cur,key)=>`<button class="opt${o[3]&&o[3].urgent?' urgent':''}" data-${key}="${k}" aria-pressed="${cur===k}"><span class="ic">${ic(o[2])}</span><span><b>${esc(o[0])}</b><small>${esc(o[1])}</small></span><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>`;
+const optBtn=(o,k,cur,key)=>`<button type="button" class="opt${o[3]&&o[3].urgent?' urgent':''}" data-${key}="${k}" aria-pressed="${cur===k}"><b>${esc(o[0])}</b><small>${esc(o[1])}</small></button>`;
+const ask=(q,key,cur)=>`<div class="ask" role="group" aria-label="${esc(q.h)}"><h3>${esc(q.h)}</h3><div class="opts">${q.o.map((o,k)=>optBtn(o,k,cur,key)).join('')}</div></div>`;
+
+/* day and time; redrawn on its own when the day changes */
+const timeBlock=()=>{const ds=days(),shut=slotsFor(0).every(s=>s.off);if(shut&&S.day===0)S.day=1;const sl=slotsFor(S.day);
+ const parts=[['Morning',m=>m<720],['Afternoon',m=>m>=720&&m<1020],['Evening',m=>m>=1020]];const first=sl.find(s=>!s.off);
+ const banner=urgent()?`<div class="fast">${ic('bolt')}${!shut?`<div><b>We'll see you today.</b> Today's earliest times are first. You can tell the doctor everything when you arrive.</div>`:`<div><b>We're closed for tonight.</b> Tomorrow's earliest times are first. For bad swelling or pain, <a href="${WA}" target="_blank" rel="noopener" data-where="funnel-urgent">WhatsApp us now</a> and we'll advise.</div>`}</div>`:'';
+ return `<div class="btime"><h3>When suits you?</h3>${banner}<p class="qs">Open every day, 10 AM to 8:30 PM. Pick your preferred time; the clinic confirms it.</p>
+ <div class="days" role="group" aria-label="Day">${ds.map(d=>`<button type="button" class="day" data-day="${d.k}" aria-pressed="${S.day===d.k}" ${d.k===0&&shut?'disabled':''}><small>${d.wd}</small><b>${d.dn}</b></button>`).join('')}</div>
+ ${parts.map(([n,f])=>{const xs=sl.filter(s=>f(s.m)&&!s.off);if(!xs.length)return '';return `<p class="part">${n}${first&&xs.includes(first)&&S.day===0?' <span class="soon">Earliest today</span>':''}</p><div class="slots">${xs.map(s=>`<button type="button" class="slot" data-slot="${s.m}" aria-pressed="${S.slot===s.m}">${fmt(s.m)}</button>`).join('')}</div>`}).join('')}
+ <p class="err" id="ert" role="alert"></p></div>`};
 
 const V={
  land:()=>{const open=isOpen();return `${hdr(false)}<div class="hero"><img src="${IMG+t.hero}" alt="Dr. Ayushi Verma at MaxAlign Dental, Marathahalli" fetchpriority="high"><div class="chips"><span class="hpill"><span class="st">★★★★★</span>4.9 · 160 Google reviews</span><span class="hpill"><span class="dot${open?'':' shut'}"></span>${open?'Open now till 8:30 PM':'Opens 10 AM'}</span></div><h1>${esc(t.h1)}</h1></div>
-  <div class="pad grow"><p class="lead" style="margin-top:14px">${esc(t.lead)}</p><div class="facts">${t.facts.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${landStory()}${reviews()}${sceneBox(t.sceneCap)}
-  <p class="more"><a href="/${t.more}">Read more about this treatment</a></p></div>
-  ${dock(`<button class="btn" data-go="next">Find my treatment · 30 sec ${ic('arrow')}</button>`,`<div class="row2"><a class="btn ghost" href="${TEL}" data-where="funnel-land">${phIcon} Call</a><button class="btn ghost" data-go="time">Skip to booking</button></div>`)}`},
- q1:()=>`${hdr()}${prog(1,'About you')}<div class="pad grow"><h2 class="qh">${esc(t.q1.h)}</h2><p class="qs">Tap one. It helps Dr. Ayushi prepare for your visit.</p><div class="opts">${t.q1.o.map((o,k)=>optBtn(o,k,S.a1,'a1')).join('')}</div></div>`,
- q2:()=>`${hdr()}${prog(2,'About you')}<div class="pad grow"><h2 class="qh">${esc(t.q2.h)}</h2><p class="qs">${opt1()?`You chose <b>${esc(opt1()[0].toLowerCase())}</b>. One more.`:'One more question.'}</p><div class="opts">${t.q2.o.map((o,k)=>optBtn(o,k,S.a2,'a2')).join('')}</div></div>`,
- plan:()=>{const tags=[opt1()&&opt1()[0],opt2()&&opt2()[0]].filter(Boolean);return `${hdr()}${prog(3,'Your plan')}<div class="pad grow">
-  <div class="match"><small>What usually happens</small><h2>${esc(planName())}</h2><p>${esc(t.time)} · ${esc(t.visits)}</p>${tags.length?`<div class="tags">${tags.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}</div>
-  ${sceneBox(t.sceneCap)}
-  <h3>Step by step</h3><ol class="steps">${t.steps.map(([b,s],k)=>`<li><i>${k+1}</i><div><b>${esc(b)}</b><span>${esc(s)}</span></div></li>`).join('')}</ol>
-  ${storyBlock()}
-  <div class="cost">${ic('rupee')}<div><b>Cost</b><br>Dr. Ayushi explains your options and the full cost at your first visit, before anything starts.</div></div></div>
-  ${dock(`<button class="btn" data-go="next">Who will treat me? ${ic('arrow')}</button>`)}`},
- trust:()=>`${hdr()}${prog(4,'Your clinic')}<div class="pad grow"><h2 class="qh">You'll see Dr. Ayushi Verma</h2>
-  <div class="doc"><img src="${IMG}dr-ayushi.jpg" alt="Dr. Ayushi Verma"><div><h2>Dr. Ayushi Verma</h2><p class="tiny" style="margin:0">MDS, Orthodontics and Dentofacial Orthopaedics</p><div class="creds"><span>MDS</span><span>BDS</span><span>Certified Invisalign provider</span></div></div></div>
-  <a class="rating" href="${MAPS}" target="_blank" rel="noopener"><b>4.9</b><div><span class="st">★★★★★</span><small>160 reviews on Google. Read them on Maps.</small></div></a>
-  <h3>Inside the clinic</h3><div class="rail" data-rail-box tabindex="0" aria-label="Clinic photos">${F.clinic.map(([f,c])=>`<figure><img src="${IMG+f}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>
-  <div class="railnav"><button data-rail="-1" aria-label="Previous photo">‹</button><button data-rail="1" aria-label="Next photo">›</button></div>
-  <ul class="why"><li>The same doctor plans and checks your treatment</li><li>Options and full cost explained before you decide</li><li>Open every day, 10 AM to 8:30 PM, including Sundays</li></ul>
-  <p class="more"><a href="/drprofile">Dr. Ayushi's full profile</a></p></div>
-  ${dock(`<button class="btn" data-go="next">Pick a time ${ic('arrow')}</button>`)}`,
- time:()=>{const ds=days();if(slotsFor(0).every(s=>s.off)&&S.day===0)S.day=1;const sl=slotsFor(S.day);
-  const parts=[['Morning',m=>m<720],['Afternoon',m=>m>=720&&m<1020],['Evening',m=>m>=1020]];const first=sl.find(s=>!s.off);
-  const banner=urgent()?`<div class="fast">${ic('bolt')}${S.day===0?`<div><b>We'll see you today.</b> Today's earliest times are first. You can tell the doctor everything when you arrive.</div>`:`<div><b>We're closed for tonight.</b> Tomorrow's earliest times are first. For bad swelling or pain, <a href="${WA}" target="_blank" rel="noopener" data-where="funnel-urgent">WhatsApp us now</a> and we'll advise.</div>`}</div>`:'';
-  return `${hdr()}${prog(5,'Time')}<div class="pad grow"><h2 class="qh">When suits you?</h2>${banner}<p class="qs">Open every day, 10 AM to 8:30 PM. Pick your preferred time; the clinic confirms it.</p>
-  <div class="days" role="group" aria-label="Day">${ds.map(d=>{const full=d.k===0&&slotsFor(0).every(s=>s.off);return `<button class="day" data-day="${d.k}" aria-pressed="${S.day===d.k}" ${full?'disabled':''}><small>${d.wd}</small><b>${d.dn}</b></button>`}).join('')}</div>
-  ${parts.map(([n,f])=>{const xs=sl.filter(s=>f(s.m)&&!s.off);if(!xs.length)return '';return `<p class="part">${n}${first&&xs.includes(first)&&S.day===0?' <span class="soon">Earliest today</span>':''}</p><div class="slots">${xs.map(s=>`<button class="slot" data-slot="${s.m}" aria-pressed="${S.slot===s.m}">${fmt(s.m)}</button>`).join('')}</div>`}).join('')}</div>
-  ${dock(`<button class="btn" data-go="next" ${S.slot==null?'disabled':''}>${S.slot==null?'Choose a time':contLabel()}</button>`)}`},
- details:()=>{const d=days()[S.day];return `${hdr()}${prog(6,'Your details')}<div class="pad grow"><h2 class="qh">Almost there</h2>
-  <div class="recap">${ic('cal')}<div><b>${esc(d.long)}, ${fmt(S.slot)}</b><br>${esc(planName())}</div><button data-go="time" type="button">Change</button></div>
-  <form id="f" novalidate data-clarity-mask="True"><label class="field"><span>Your name</span><input id="nm" autocomplete="name" value="${esc(S.name)}"></label>
+  <div class="pad grow"><p class="lead" style="margin-top:14px">${esc(t.lead)}</p><div class="facts">${t.facts.map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>${landStory()}${reviews()}${planBlock()}${moreStories()}${docBlock()}
+  <button class="btn lcta" data-go="book">Book appointment ${ic('arrow')}</button><p class="more"><a href="/${t.more}">Read more about this treatment</a></p></div>
+  ${dock(`<button class="btn" data-go="book">Book appointment ${ic('arrow')}</button>`,`<a class="btn ghost" href="${TEL}" data-where="funnel-land">${phIcon} Call</a>`)}`},
+ book:()=>`${hdr()}<div class="pad grow bk"><h2 class="qh">Book your visit</h2>
+  <div class="bq">${ask(t.q1,'a1',S.a1)}${ask(t.q2,'a2',S.a2)}</div>
+  ${timeBlock()}
+  <form class="bd" id="f" novalidate data-clarity-mask="True"><label class="field"><span>Your name</span><input id="nm" autocomplete="name" value="${esc(S.name)}"></label>
   <label class="field"><span>Mobile number</span><span class="ph"><em>+91</em><input id="pn" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" value="${esc(S.phone)}" placeholder="98xxxxxxxx"></span></label>
-  <label class="field"><span>Anything we should know? <span class="tiny">(optional)</span></span><textarea id="nt" rows="2" placeholder="e.g. sensitive to cold">${esc(S.note)}</textarea></label>
-  <p class="err" id="er" role="alert"></p></form>
-  <p class="tiny">Next, WhatsApp opens with your request ready to send. We only use your number for this appointment.</p></div>
-  ${dock(`<button class="btn wa" data-go="submit">${waIcon} Request on WhatsApp</button>`,`<a class="btn ghost" href="${TEL}" data-where="funnel-details">${phIcon} Or call ${PHONE}</a>`)}`},
+  <label class="field wide"><span>Anything we should know? <span class="tiny">(optional)</span></span><textarea id="nt" rows="2" placeholder="e.g. sensitive to cold">${esc(S.note)}</textarea></label>
+  <p class="err wide" id="er" role="alert"></p></form>
+  <div class="bb"><button class="btn wa" type="submit" form="f">${waIcon} Request on WhatsApp</button><a class="btn ghost" href="${TEL}" data-where="funnel-details">${phIcon} Or call ${PHONE}</a>
+  <p class="tiny">Next, WhatsApp opens with your request ready to send. We only use your number for this appointment.</p></div></div>`,
  done:()=>{const d=days()[S.day];return `${hdr(false)}<div class="pad center">
   <svg class="ok" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40"/><path d="M26 43l11 11 21-24" pathLength="1"/></svg>
   <h2 class="qh" style="margin-top:6px">Almost done, ${esc(S.name.split(' ')[0])}</h2><p class="qs" style="margin-bottom:0">Send the message in WhatsApp and the clinic will confirm your time, usually within working hours.</p></div>
@@ -132,7 +126,6 @@ const V={
   <h3 style="margin-top:20px">What happens at your visit</h3><ol class="steps"><li><i>1</i><div><b>Arrive 5 minutes early</b><span>First floor, Anjanadri Krest, Munnekollal Main Road.</span></div></li><li><i>2</i><div><b>Check-up</b><span>Dr. Ayushi examines your teeth and shows you what she sees on screen.</span></div></li><li><i>3</i><div><b>Your options and cost</b><span>Everything explained. You decide, with no pressure.</span></div></li></ol>
   <button class="again" data-go="edit">Change my details</button></div>`}
 };
-const contLabel=()=>{const d=days()[S.day];return `Continue with ${d.k===0?'today':d.k===1?'tomorrow':d.wd}, ${fmt(S.slot)}`};
 const waUrl=()=>{const d=days()[S.day];const text=`Hi MaxAlign, I'd like to book an appointment.\nFor: ${reason()}${opt2()?`\nPriority: ${opt2()[0]}`:''}\nPreferred time: ${d.long} at ${fmt(S.slot)}\nName: ${S.name}\nMobile: ${S.phone}${S.note?`\nNote: ${S.note}`:''}`;return `${WA}?text=${encodeURIComponent(text)}`};
 
 /* rendering, with the browser's Back button moving between steps */
@@ -154,32 +147,30 @@ const render=(dir=1)=>{
  app.insertBefore(el,toastEl);tls.forEach(x=>x.kill());tls=[];
  const old=cur;cur=el;if(old)old.remove();window.scrollTo(0,0);
  if(g&&old){g.fromTo(el,{x:dir*40,opacity:0},{x:0,opacity:1,duration:.4,ease:'power3.out',clearProps:'transform,opacity'});
-  g.from(el.querySelectorAll('.qh,.qs,.opt,.match,.scene-card,.steps li,.doc,.rating,.day,.slot,.field,.ticket'),{opacity:0,y:12,duration:.4,ease:'power3.out',stagger:.03,delay:.1,clearProps:'all'})}
+  g.from(el.querySelectorAll('.qh,.ask,.btime,.field,.bb,.ticket'),{opacity:0,y:12,duration:.4,ease:'power3.out',stagger:.03,delay:.1,clearProps:'all'})}
  if(g&&key==='land'){const h1=el.querySelector('.hero h1');g.from(h1,{opacity:0,y:24,duration:.7,delay:.2,ease:'power4.out'});g.fromTo(el.querySelector('.hero img'),{scale:1.1},{scale:1,duration:1.4,ease:'power2.out'})}
  const ok=el.querySelector('.ok');if(g&&ok){g.from(ok,{scale:.3,opacity:0,duration:.6,ease:'back.out(2)',delay:.2,transformOrigin:'50% 50%'});g.fromTo(ok.querySelector('path'),{strokeDasharray:1,strokeDashoffset:1},{strokeDashoffset:0,duration:.5,delay:.6,ease:'power2.out'})}
  el.querySelectorAll('.scene').forEach(s=>{const x=sceneTl(s);if(x)tls.push(x)});
  track('funnel_step',{step:key});
  const f=el.querySelector('h2.qh');if(f&&old){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}
 };
-const go=(i,dir=1,push=true)=>{S.i=Math.max(0,Math.min(STEPS.length-1,i));if(push)history.pushState({i:S.i,s:{...S}},'');render(dir)};
-const nextI=()=>{let j=S.i+1;while(j<STEPS.length-1&&skipped(STEPS[j]))j++;return j};
-const idx=k=>STEPS.indexOf(k);
-addEventListener('popstate',e=>{const st=e.state;if(st&&typeof st.i==='number'){const dir=st.i<S.i?-1:1;Object.assign(S,st.s||{},{i:st.i});render(dir)}else{S.i=0;render(-1)}});
+const go=(k,dir=1)=>{S.i=STEPS.indexOf(k);history.pushState({i:S.i,s:{...S}},'');render(dir)};
+addEventListener('popstate',e=>{const st=e.state;if(!st||typeof st.i!=='number'){S.i=0;return render(-1)}
+ const dir=st.i<S.i?-1:1;if(S.slot==null&&st.s&&st.s.slot!=null)Object.assign(S,st.s); /* came back after a reload */
+ S.i=STEPS[st.i]==='done'&&S.slot==null?1:st.i;render(dir)});
 const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>toastEl.classList.remove('on'),2600)};
 
 app.addEventListener('click',e=>{
  const rv=e.target.closest('[data-review]');if(rv)track('review_open',{review:rv.dataset.review});
  const b=e.target.closest('button,[data-go]');if(!b||!cur.contains(b))return;
  const gv=b.dataset.go;
- if(gv==='next'){if(STEPS[S.i]==='time'&&S.slot==null)return;go(nextI(),1)}
- else if(gv==='back')history.back();
- else if(gv==='time'){if(STEPS[S.i]==='land')track('booking_start',{via:'skip'});go(idx('time'),1)}
- else if(gv==='submit')submit();
- else if(gv==='edit')go(idx('details'),-1);
- if(b.dataset.a1!=null){S.a1=+b.dataset.a1;if(STEPS[S.i]==='q1')track('booking_start',{via:'quiz'});pick(b,'a1')}
- if(b.dataset.a2!=null){S.a2=+b.dataset.a2;S.slot=null;S.day=0;track('quiz_answer',{urgent:urgent()});pick(b,'a2')}
- if(b.dataset.day!=null){S.day=+b.dataset.day;S.slot=null;const y=scrollY;history.replaceState({i:S.i,s:{...S}},'');render(0);scrollTo(0,y)}
- if(b.dataset.slot!=null){S.slot=+b.dataset.slot;cur.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed',s===b));const nb=cur.querySelector('.dock .btn');nb.disabled=false;nb.textContent=contLabel()}
+ if(gv==='back')history.back();
+ else if(gv==='book'){track('booking_start');go('book')}
+ else if(gv==='edit')go('book',-1);
+ if(b.dataset.a1!=null)pick(b,'a1');
+ if(b.dataset.a2!=null){const was=urgent();pick(b,'a2');if(urgent()!==was){if(urgent()&&S.day!==0){S.day=0;S.slot=null}drawTime()}track('quiz_answer',{urgent:urgent()})}
+ if(b.dataset.day!=null){S.day=+b.dataset.day;S.slot=null;drawTime();cur.querySelector(`[data-day="${S.day}"]`).focus({preventScroll:true})}
+ if(b.dataset.slot!=null){S.slot=+b.dataset.slot;cur.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed',s===b));cur.querySelector('#ert').textContent=''}
  if(b.dataset.ls!=null){S.ls=+b.dataset.ls;const o=cur.querySelector('.lstory'),x=document.createElement('div');x.innerHTML=landStory();o.replaceWith(x.firstElementChild);cur.querySelector(`[data-ls="${S.ls}"]`).focus({preventScroll:true});track('story_open',{story:t.landStories.tabs[S.ls][0]})}
  if(b.dataset.replay!=null)tls.forEach(x=>x.restart(true));
  if(b.dataset.rail){const r=b.parentElement.previousElementSibling;r.scrollBy({left:+b.dataset.rail*r.clientWidth*.8,behavior:reduce?'auto':'smooth'})}
@@ -188,13 +179,16 @@ app.addEventListener('input',e=>{const x=e.target;if(x.id==='pn'){const d=x.valu
  if(x.matches('.ba input'))x.parentElement.style.setProperty('--p',x.value+'%')});
 app.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-rail-box]');if(r&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();r.scrollBy({left:(e.key==='ArrowRight'?1:-1)*r.clientWidth*.8})}});
 app.addEventListener('submit',e=>{e.preventDefault();submit()});
-const pick=(b,key)=>{cur.querySelectorAll(`[data-${key}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));const el=cur;setTimeout(()=>{if(cur===el)go(nextI(),1)},reduce?0:300)};
+const drawTime=()=>{const x=document.createElement('div');x.innerHTML=timeBlock();const left=cur.querySelector('.days').scrollLeft;cur.querySelector('.btime').replaceWith(x.firstElementChild);cur.querySelector('.days').scrollLeft=left};
+const pick=(b,key)=>{const v=+b.dataset[key];S[key]=S[key]===v?null:v;cur.querySelectorAll(`[data-${key}]`).forEach(x=>x.setAttribute('aria-pressed',x===b&&S[key]!=null))};
 const submit=()=>{const er=cur.querySelector('#er');S.name=cur.querySelector('#nm').value.trim();S.phone=cur.querySelector('#pn').value.replace(/\D/g,'').replace(/^(91|0)(?=\d{10}$)/,'');S.note=cur.querySelector('#nt').value.trim();
+ er.textContent='';
+ if(S.slot==null){cur.querySelector('#ert').textContent='Choose a time.';cur.querySelector('.btime').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});cur.querySelector('.slot').focus({preventScroll:true});return}
  if(S.name.length<2){er.textContent='Please add your name.';cur.querySelector('#nm').focus();return}
  if(!/^[6-9]\d{9}$/.test(S.phone)){er.textContent='Please enter a 10-digit mobile number.';cur.querySelector('#pn').focus();return}
  er.textContent='';track('booking_request',{reason:reason(),urgent:urgent()});
  const url=waUrl();try{window.open(url,'_blank','noopener')}catch(x){}
- go(idx('done'),1)};
+ go('done')};
 
 history.replaceState({i:0,s:{...S}},'');render(0);
 }
